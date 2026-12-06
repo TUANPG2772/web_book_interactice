@@ -9,6 +9,24 @@ import {svgArt} from '../src/art.js';
 const cover=b=>`<div class="book-cover"><img src="${b.coverImage}" alt="${b.title}"></div>`;
 const dom=()=>{const win=new Window({url:'http://localhost:3000/',settings:{disableJavaScriptFileLoading:true,disableCSSFileLoading:true}});for(const key of ['window','document','location','localStorage'])globalThis[key]=win[key];globalThis.matchMedia=()=>({matches:false});return win;};
 
+
+test('homepage hero and unboxing use the original featured covers regardless of catalog order',()=>{
+ const expectedHero=['how-to-draw-everything-chibi','how-to-draw-everything-ocean','k-pop-warrior-coloring-book'];
+ const expectedBox=['how-to-draw-everything-ocean','k-pop-warrior-coloring-book','how-to-draw-everything-chibi'];
+ const shuffled=[...visibleBooks].reverse();
+ const hero=motionHero(visibleBooks,cover);
+ const reorderedHero=motionHero(shuffled,cover);
+ const sceneIds=[...hero.matchAll(/class="scene-book scene-book-\d+"[^>]*data-preview="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(sceneIds,expectedHero);
+ assert.equal(hero,reorderedHero,'Hero should not change when catalog order changes');
+ const box=unboxing(visibleBooks,cover);
+ const boxCoverNames=[...box.matchAll(/class="parcel-book parcel-book-\d+"><div class="book-cover"><img src="[^"]+" alt="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(boxCoverNames,expectedBox.map(id=>visibleBooks.find(b=>b.id===id).title));
+ assert.equal(box,unboxing(shuffled,cover),'Unboxing covers should not change when the catalog is reordered');
+ const carousel=bookCarousel(visibleBooks,cover);
+ assert.match(carousel,/class="shelf-title">How to Draw Winter Things/);
+});
+
 test('carousel limits remain valid at the start, end, and when all cards fit',()=>{
  assert.deepEqual(carouselState(0,800,1500),{max:700,previous:false,next:true,progress:0});
  assert.deepEqual(carouselState(700,800,1500),{max:700,previous:true,next:false,progress:1});
