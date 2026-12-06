@@ -2,6 +2,7 @@ import {books,visibleBooks,palette,pageNames} from './data.js';
 import {svgArt,artwork} from './art.js';
 import {mountMotion,unmountMotion,refreshMotion,lockMotion} from './motion.js';
 import {bookCarousel,fanJourney,unboxing,genreExplorer,motionHero} from './home.js';
+import {initFestive} from './festive.js';
 const $=s=>document.querySelector(s), main=$('#main');
 let wishes=read('homepilato-wishes',[]).filter(id=>books.some(b=>b.id===id)), book=visibleBooks[0], page=0, selected=palette[0][1], mode='color', history=[], timers=[], opener=null;
 let colors=read('homepilato-coloring',{}), filter='All books';
@@ -49,4 +50,4 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stopDemo();mo
 $('#menu-toggle').onclick=()=>{$('#navigation').classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',$('#navigation').classList.contains('open'));};$('#wishlist-open').onclick=()=>location.hash='/wishlist';
 function search(){const query=$('#search-input').value.toLowerCase().trim();const found=visibleBooks.filter(b=>(b.title+' '+(b.fullTitle||'')+' '+b.category).toLowerCase().includes(query));$('#search-results').innerHTML=found.map(b=>`<a href="#/books/${b.id}"><span style="background:${b.color}">${cover(b)}</span><div><strong>${b.title}</strong><p>${b.category} · ${b.audience}</p></div>↗</a>`).join('')||'<p>No books found. Try “chibi”, “K-pop”, or “vehicles”.</p>';}
 $('#search-open').onclick=()=>{$('#search-dialog').showModal();lockMotion(true);search();$('#search-input').focus();};$('#search-close').onclick=()=>$('#search-dialog').close();$('#search-dialog').addEventListener('close',()=>lockMotion(false));$('#search-input').oninput=search;$('#search-results').onclick=e=>{if(e.target.closest('a'))$('#search-dialog').close();};
-$('#year').textContent=new Date().getFullYear();window.addEventListener('hashchange',()=>{if(location.hash==='#collection'){$('#collection')?.scrollIntoView();return;}render();});render();
+$('#year').textContent=new Date().getFullYear();window.addEventListener('hashchange',()=>{if(location.hash==='#collection'){$('#collection')?.scrollIntoView();return;}render();});render();initFestive();
