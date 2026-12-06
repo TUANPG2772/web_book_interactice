@@ -34,6 +34,61 @@ export const palette=[
 ];
 export const books=[
   {
+    "id": "how-to-draw-winter-things",
+    "title": "How to Draw Winter Things",
+    "fullTitle": "How to Draw Winter Things: 310 Easy Step-by-Step Kawaii Drawings of Cute Christmas Things, Santa, Snowmen, Elves, Gingerbread, Sweet Treats, Presents & More",
+    "subtitle": "310 Easy Step-by-Step Kawaii Drawings for Snowy Days",
+    "category": "How to Draw",
+    "author": "Studio HomePilato",
+    "format": "Paperback",
+    "audience": "Kids & beginner artists",
+    "countLabel": "310 easy step-by-step drawings",
+    "projectCount": 310,
+    "color": "#1b67b5",
+    "ink": "#07377e",
+    "description": "A cozy winter drawing adventure filled with 310 easy kawaii sketches, snowy-day favorites, and Christmas surprises.",
+    "paragraphs": [
+      "On a snowy afternoon, what can your child make with a pencil and a blank sheet of paper?",
+      "How to Draw Winter Things invites kids to explore winter one drawing at a time. Each lesson breaks a picture into easy-to-follow steps, so young artists can see where to begin and what to add next.",
+      "Kids can pick a favorite lesson, follow along at their own pace, and then try it again with a detail of their own. When they’re finished, they can turn their drawing into a handmade card, add it to a sketchbook, or hang it on the fridge."
+    ],
+    "features": [
+      "310 cute, winter-inspired kawaii drawing ideas to choose from.",
+      "Easy-to-follow drawing lessons that show where to begin and what to add next.",
+      "Christmas favorites such as Santa, snowmen, elves, gingerbread, sweet treats, and presents.",
+      "Playful winter-themed characters, cozy objects, and snowy-day designs.",
+      "Freedom to add your own details and colors after following each lesson.",
+      "Turn completed sketches into handmade cards, sketchbook pages, or art to display."
+    ],
+    "details": [
+      "Paperback by Studio HomePilato",
+      "310 step-by-step kawaii drawing ideas",
+      "Winter, snowy-day, and Christmas themes"
+    ],
+    "perfectFor": [
+      "Kids exploring drawing one lesson at a time",
+      "Snowy afternoons and holiday creative projects",
+      "Homemade cards, sketchbook artwork, and screen-free art time"
+    ],
+    "closing": "Grab a pencil, choose a page, and see what takes shape!",
+    "coverImage": "./assets/covers/how-to-draw-winter-things.webp",
+    "coverWidth": 1103,
+    "coverHeight": 1426,
+    "amazonUrl": null,
+    "price": null,
+    "availability": "Amazon purchase link coming soon.",
+    "featured": true,
+    "previewPages": [
+      "bear",
+      "bunny",
+      "cat",
+      "mushroom",
+      "flower",
+      "butterfly"
+    ],
+    "winterSpotlight": true
+  },
+  {
     "id": "how-to-draw-everything-ocean",
     "title": "How to Draw Everything for Kids: 200 Cute Sea Creatures, Beach Fun & Ocean Wonders",
     "subtitle": "Easy Step-by-Step Drawing Lessons for Ages 5–10",
@@ -534,61 +589,6 @@ export const books=[
     "sourceFile": "book-cool-car-wheels.html",
     "coverWidth": 1200,
     "coverHeight": 1200
-  },
-  {
-    "id": "how-to-draw-winter-things",
-    "title": "How to Draw Winter Things",
-    "fullTitle": "How to Draw Winter Things: 310 Easy Step-by-Step Kawaii Drawings of Cute Christmas Things, Santa, Snowmen, Elves, Gingerbread, Sweet Treats, Presents & More",
-    "subtitle": "310 Easy Step-by-Step Kawaii Drawings for Snowy Days",
-    "category": "How to Draw",
-    "author": "Studio HomePilato",
-    "format": "Paperback",
-    "audience": "Kids & beginner artists",
-    "countLabel": "310 easy step-by-step drawings",
-    "projectCount": 310,
-    "color": "#1b67b5",
-    "ink": "#07377e",
-    "description": "A cozy winter drawing adventure filled with 310 easy kawaii sketches, snowy-day favorites, and Christmas surprises.",
-    "paragraphs": [
-      "On a snowy afternoon, what can your child make with a pencil and a blank sheet of paper?",
-      "How to Draw Winter Things invites kids to explore winter one drawing at a time. Each lesson breaks a picture into easy-to-follow steps, so young artists can see where to begin and what to add next.",
-      "Kids can pick a favorite lesson, follow along at their own pace, and then try it again with a detail of their own. When they’re finished, they can turn their drawing into a handmade card, add it to a sketchbook, or hang it on the fridge."
-    ],
-    "features": [
-      "310 cute, winter-inspired kawaii drawing ideas to choose from.",
-      "Easy-to-follow drawing lessons that show where to begin and what to add next.",
-      "Christmas favorites such as Santa, snowmen, elves, gingerbread, sweet treats, and presents.",
-      "Playful winter-themed characters, cozy objects, and snowy-day designs.",
-      "Freedom to add your own details and colors after following each lesson.",
-      "Turn completed sketches into handmade cards, sketchbook pages, or art to display."
-    ],
-    "details": [
-      "Paperback by Studio HomePilato",
-      "310 step-by-step kawaii drawing ideas",
-      "Winter, snowy-day, and Christmas themes"
-    ],
-    "perfectFor": [
-      "Kids exploring drawing one lesson at a time",
-      "Snowy afternoons and holiday creative projects",
-      "Homemade cards, sketchbook artwork, and screen-free art time"
-    ],
-    "closing": "Grab a pencil, choose a page, and see what takes shape!",
-    "coverImage": "./assets/covers/how-to-draw-winter-things.webp",
-    "coverWidth": 1103,
-    "coverHeight": 1426,
-    "amazonUrl": null,
-    "price": null,
-    "availability": "Amazon purchase link coming soon.",
-    "featured": true,
-    "previewPages": [
-      "bear",
-      "bunny",
-      "cat",
-      "mushroom",
-      "flower",
-      "butterfly"
-    ],
-    "winterSpotlight": true
   }
 ];
 // Keep unpublished titles in the catalog for later reactivation.
