@@ -34,59 +34,48 @@ export const palette=[
 ];
 export const books=[
   {
-    "id": "how-to-draw-winter-things",
-    "title": "How to Draw Winter Things",
-    "fullTitle": "How to Draw Winter Things: 310 Easy Step-by-Step Kawaii Drawings of Cute Christmas Things, Santa, Snowmen, Elves, Gingerbread, Sweet Treats, Presents & More",
-    "subtitle": "310 Easy Step-by-Step Kawaii Drawings for Snowy Days",
+    "title": "How to Draw Vehicles",
+    "subtitle": "40 Vehicles • Step by Step",
     "category": "How to Draw",
-    "author": "Studio HomePilato",
-    "format": "Paperback",
-    "audience": "Kids & beginner artists",
-    "countLabel": "310 easy step-by-step drawings",
-    "projectCount": 310,
-    "color": "#1b67b5",
-    "ink": "#07377e",
-    "description": "A cozy winter drawing adventure filled with 310 easy kawaii sketches, snowy-day favorites, and Christmas surprises.",
+    "color": "#91cde5",
+    "ink": "#195a68",
+    "audience": "Ages 8+",
+    "ageRange": "8+",
+    "countLabel": "40 vehicles · 10 steps each",
+    "projectCount": 40,
+    "stepsPerProject": 10,
+    "description": "From bicycles and fire engines to submarines and rockets, young vehicle fans can learn to draw them all!",
     "paragraphs": [
-      "On a snowy afternoon, what can your child make with a pencil and a blank sheet of paper?",
-      "How to Draw Winter Things invites kids to explore winter one drawing at a time. Each lesson breaks a picture into easy-to-follow steps, so young artists can see where to begin and what to add next.",
-      "Kids can pick a favorite lesson, follow along at their own pace, and then try it again with a detail of their own. When they’re finished, they can turn their drawing into a handmade card, add it to a sketchbook, or hang it on the fridge."
+      "How to Draw Vehicles turns 40 exciting machines into clear, manageable drawing projects designed for kids ages 8 and up.",
+      "Each vehicle is broken down into 10 progressive visual steps. Light guide lines show what is already in place, while bold new lines make the next step easy to follow. Children can work at their own pace, build drawing confidence, and finish each project with a clean vehicle outline ready to personalize and color."
     ],
     "features": [
-      "310 cute, winter-inspired kawaii drawing ideas to choose from.",
-      "Easy-to-follow drawing lessons that show where to begin and what to add next.",
-      "Christmas favorites such as Santa, snowmen, elves, gingerbread, sweet treats, and presents.",
-      "Playful winter-themed characters, cozy objects, and snowy-day designs.",
-      "Freedom to add your own details and colors after following each lesson.",
-      "Turn completed sketches into handmade cards, sketchbook pages, or art to display."
+      "40 vehicles from the road, construction site, railway, sea, sky, and space",
+      "10 simple and progressive steps for every drawing",
+      "Cars, trucks, buses, emergency vehicles, construction machines, trains, boats, aircraft, and more",
+      "Clear black-and-white illustrations with plenty of white space",
+      "A variety of easy, intermediate, and more detailed drawing projects",
+      "A fun screen-free activity for quiet time, weekends, travel, or independent practice"
     ],
-    "details": [
-      "Paperback by Studio HomePilato",
-      "310 step-by-step kawaii drawing ideas",
-      "Winter, snowy-day, and Christmas themes"
+    "afterword": [
+      "No previous drawing experience is needed—just a pencil, an eraser, and curiosity. Start with simple shapes, follow one line at a time, and watch each vehicle come to life."
     ],
-    "perfectFor": [
-      "Kids exploring drawing one lesson at a time",
-      "Snowy afternoons and holiday creative projects",
-      "Homemade cards, sketchbook artwork, and screen-free art time"
+    "closing": "Choose your favorite vehicle and start drawing today!",
+    "previewPages": [
+      "car",
+      "rocket",
+      "boat",
+      "fish",
+      "turtle",
+      "octopus"
     ],
-    "closing": "Grab a pencil, choose a page, and see what takes shape!",
-    "coverImage": "./assets/covers/how-to-draw-winter-things.webp",
+    "id": "how-to-draw-vehicles",
+    "coverImage": "./assets/covers/how-to-draw-vehicles-hd.webp",
     "coverWidth": 1103,
     "coverHeight": 1426,
-    "amazonUrl": null,
     "price": null,
-    "availability": "Amazon purchase link coming soon.",
-    "featured": true,
-    "previewPages": [
-      "bear",
-      "bunny",
-      "cat",
-      "mushroom",
-      "flower",
-      "butterfly"
-    ],
-    "winterSpotlight": true
+    "amazonUrl": "https://www.amazon.com/dp/B0HHK2XMNZ",
+    "featured": true
   },
   {
     "id": "how-to-draw-everything-ocean",
@@ -234,48 +223,59 @@ export const books=[
     "featured": true
   },
   {
-    "title": "How to Draw Vehicles",
-    "subtitle": "40 Vehicles • Step by Step",
+    "id": "how-to-draw-winter-things",
+    "title": "How to Draw Winter Things",
+    "fullTitle": "How to Draw Winter Things: 310 Easy Step-by-Step Kawaii Drawings of Cute Christmas Things, Santa, Snowmen, Elves, Gingerbread, Sweet Treats, Presents & More",
+    "subtitle": "310 Easy Step-by-Step Kawaii Drawings for Snowy Days",
     "category": "How to Draw",
-    "color": "#91cde5",
-    "ink": "#195a68",
-    "audience": "Ages 8+",
-    "ageRange": "8+",
-    "countLabel": "40 vehicles · 10 steps each",
-    "projectCount": 40,
-    "stepsPerProject": 10,
-    "description": "From bicycles and fire engines to submarines and rockets, young vehicle fans can learn to draw them all!",
+    "author": "Studio HomePilato",
+    "format": "Paperback",
+    "audience": "Kids & beginner artists",
+    "countLabel": "310 easy step-by-step drawings",
+    "projectCount": 310,
+    "color": "#1b67b5",
+    "ink": "#07377e",
+    "description": "A cozy winter drawing adventure filled with 310 easy kawaii sketches, snowy-day favorites, and Christmas surprises.",
     "paragraphs": [
-      "How to Draw Vehicles turns 40 exciting machines into clear, manageable drawing projects designed for kids ages 8 and up.",
-      "Each vehicle is broken down into 10 progressive visual steps. Light guide lines show what is already in place, while bold new lines make the next step easy to follow. Children can work at their own pace, build drawing confidence, and finish each project with a clean vehicle outline ready to personalize and color."
+      "On a snowy afternoon, what can your child make with a pencil and a blank sheet of paper?",
+      "How to Draw Winter Things invites kids to explore winter one drawing at a time. Each lesson breaks a picture into easy-to-follow steps, so young artists can see where to begin and what to add next.",
+      "Kids can pick a favorite lesson, follow along at their own pace, and then try it again with a detail of their own. When they’re finished, they can turn their drawing into a handmade card, add it to a sketchbook, or hang it on the fridge."
     ],
     "features": [
-      "40 vehicles from the road, construction site, railway, sea, sky, and space",
-      "10 simple and progressive steps for every drawing",
-      "Cars, trucks, buses, emergency vehicles, construction machines, trains, boats, aircraft, and more",
-      "Clear black-and-white illustrations with plenty of white space",
-      "A variety of easy, intermediate, and more detailed drawing projects",
-      "A fun screen-free activity for quiet time, weekends, travel, or independent practice"
+      "310 cute, winter-inspired kawaii drawing ideas to choose from.",
+      "Easy-to-follow drawing lessons that show where to begin and what to add next.",
+      "Christmas favorites such as Santa, snowmen, elves, gingerbread, sweet treats, and presents.",
+      "Playful winter-themed characters, cozy objects, and snowy-day designs.",
+      "Freedom to add your own details and colors after following each lesson.",
+      "Turn completed sketches into handmade cards, sketchbook pages, or art to display."
     ],
-    "afterword": [
-      "No previous drawing experience is needed—just a pencil, an eraser, and curiosity. Start with simple shapes, follow one line at a time, and watch each vehicle come to life."
+    "details": [
+      "Paperback by Studio HomePilato",
+      "310 step-by-step kawaii drawing ideas",
+      "Winter, snowy-day, and Christmas themes"
     ],
-    "closing": "Choose your favorite vehicle and start drawing today!",
-    "previewPages": [
-      "car",
-      "rocket",
-      "boat",
-      "fish",
-      "turtle",
-      "octopus"
+    "perfectFor": [
+      "Kids exploring drawing one lesson at a time",
+      "Snowy afternoons and holiday creative projects",
+      "Homemade cards, sketchbook artwork, and screen-free art time"
     ],
-    "id": "how-to-draw-vehicles",
-    "coverImage": "./assets/covers/how-to-draw-vehicles-hd.webp",
+    "closing": "Grab a pencil, choose a page, and see what takes shape!",
+    "coverImage": "./assets/covers/how-to-draw-winter-things.webp",
     "coverWidth": 1103,
     "coverHeight": 1426,
+    "amazonUrl": null,
     "price": null,
-    "amazonUrl": "https://www.amazon.com/dp/B0HHK2XMNZ",
-    "featured": true
+    "availability": "Amazon purchase link coming soon.",
+    "featured": true,
+    "previewPages": [
+      "bear",
+      "bunny",
+      "cat",
+      "mushroom",
+      "flower",
+      "butterfly"
+    ],
+    "winterSpotlight": true
   },
   {
     "id": "how-to-draw-fashion",

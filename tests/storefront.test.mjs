@@ -20,12 +20,14 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  const $=s=>document.querySelector(s);
  assert.match($('h1').textContent,/Unbox a world/);
  assert.equal(document.querySelectorAll('.shelf-card').length,visibleBooks.length);
- assert.match(document.querySelector('.shelf-card:first-child .shelf-title').textContent,/How to Draw Winter Things/);
+ assert.match(document.querySelector('.shelf-card:first-child .shelf-title').textContent,/How to Draw Vehicles/);
+ assert.match(document.querySelector('.shelf-card:nth-child(5) .shelf-title').textContent,/How to Draw Winter Things/);
  assert.match(document.querySelector('.shelf-card:nth-child(2) .shelf-title').textContent,/How to Draw Everything for Kids/);
  assert.equal(document.querySelectorAll('.fan-card').length,4);assert.equal(new Set(books.map(b=>b.id)).size,books.length);assert.ok(!document.querySelector('.book-track').innerHTML.includes('undefined'));
  location.hash='/books';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelectorAll('.book-card').length,visibleBooks.length);
- assert.equal(document.querySelector('.book-card:first-child .book-title').textContent,'How to Draw Winter Things ↗');
+ assert.equal(document.querySelector('.book-card:first-child .book-title').textContent,'How to Draw Vehicles ↗');
+ assert.equal(document.querySelector('.book-card:nth-child(5) .book-title').textContent,'How to Draw Winter Things ↗');
  assert.match(document.querySelector('.book-card:nth-child(2) .book-title').textContent,/How to Draw Everything for Kids/);
  $('[data-filter="K-pop & Fantasy"]').click();assert.equal(document.querySelectorAll('.book-card').length,1);
  assert.match($('#book-grid').textContent,/K-Pop Warrior/);
@@ -122,7 +124,8 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(kawaii.fullTitle,'How to Draw Kawaii: 50 Cute Animals, Food & Fantasy Characters to Draw in 16 Steps for Kids Ages 8–12');
  assert.equal(visibleBooks.findIndex(b=>b.id==='how-to-draw-kawaii')+1,visibleBooks.findIndex(b=>b.id==='cozy-love-valentines-coloring-book'));
  assert.equal(books.findIndex(b=>b.id==='how-to-draw-kawaii')+1,books.findIndex(b=>b.id==='cozy-love-valentines-coloring-book'));
- assert.equal(books[0].id,'how-to-draw-winter-things');
+ assert.equal(books[0].id,'how-to-draw-vehicles');
+ assert.equal(books[4].id,'how-to-draw-winter-things');
  assert.equal(books[1].id,'how-to-draw-everything-ocean');
  assert.equal(books.at(-1).id,'cool-car-wheels-coloring-book');
  assert.equal(document.querySelector('.product-copy h1').textContent,kawaii.fullTitle);
@@ -145,7 +148,8 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(winter.projectCount,310);
  assert.equal(winter.coverWidth,1103);assert.equal(winter.coverHeight,1426);
  assert.equal(visibleBooks.length,9);
- assert.equal(visibleBooks[0].id,winter.id);
+ assert.equal(visibleBooks[0].id,'how-to-draw-vehicles');
+ assert.equal(visibleBooks[4].id,winter.id);
  assert.equal(visibleBooks[1].id,'how-to-draw-everything-ocean');
  assert.equal(visibleBooks.filter(b=>b.id===winter.id).length,1);
  location.hash='/books';window.dispatchEvent(new window.Event('hashchange'));
