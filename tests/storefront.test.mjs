@@ -28,7 +28,7 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.ok(!$('#book-grid').textContent.includes('K-Pop Chibi Coloring Book'));
  assert.ok(!$('#book-grid').textContent.includes('K-Pop Aesthetic Coloring Book'));
   $('[data-filter="All books"]').click();
- assert.equal(document.querySelectorAll('.book-card').length,8);
+ assert.equal(document.querySelectorAll('.book-card').length,9);
  for(const id of ['k-pop-chibi-coloring-book','k-pop-aesthetic-coloring-book']){
    assert.equal(document.querySelector('.book-title[href="#/books/'+id+'"]'),null);
  }
@@ -65,14 +65,15 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  location.hash='/books/k-pop-aesthetic-coloring-book';window.dispatchEvent(new window.Event('hashchange'));
  assert.match(document.querySelector('#main').textContent,/Book not found/);
  location.hash='';window.dispatchEvent(new window.Event('hashchange'));
- assert.equal(document.querySelectorAll('.shelf-card').length,8);
+ assert.equal(document.querySelectorAll('.shelf-card').length,9);
  assert.equal(document.querySelector('.shelf-title[href="#/books/how-to-draw-kawaii"]').textContent,'How to Draw Kawaii');
- assert.equal(document.querySelectorAll('[data-genre]').length,8);
+ assert.equal(document.querySelectorAll('[data-genre]').length,9);
  const links=[...document.querySelectorAll('[data-genre]')];
  for(const [id,label] of [
  ['how-to-draw-everything-ocean','Ocean wonders'],
  ['how-to-draw-fashion','Fashion & style'],
- ['how-to-draw-kawaii','Kawaii cuties']
+ ['how-to-draw-kawaii','Kawaii cuties'],
+ ['how-to-draw-winter-things','Winter magic']
  ]){
    const link=links.find(node=>node.getAttribute('data-genre')===id);
    assert.ok(link,'New genre link for '+id);
@@ -106,8 +107,8 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  location.hash='/books/how-to-draw-kawaii';window.dispatchEvent(new window.Event('hashchange'));
  const kawaii=books.find(b=>b.id==='how-to-draw-kawaii');
  assert.ok(kawaii,'Kawaii should be added as a separate title');
- assert.equal(books.length,10);
- assert.equal(visibleBooks.length,8);
+ assert.equal(books.length,11);
+ assert.equal(visibleBooks.length,9);
  for(const id of ['k-pop-chibi-coloring-book','k-pop-aesthetic-coloring-book']){
    assert.equal(books.find(b=>b.id===id).hidden,true,'Book is retained but unpublished');
    assert.equal(visibleBooks.some(b=>b.id===id),false);
@@ -117,7 +118,7 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(kawaii.fullTitle,'How to Draw Kawaii: 50 Cute Animals, Food & Fantasy Characters to Draw in 16 Steps for Kids Ages 8–12');
  assert.equal(visibleBooks.findIndex(b=>b.id==='how-to-draw-kawaii')+1,visibleBooks.findIndex(b=>b.id==='cozy-love-valentines-coloring-book'));
  assert.equal(books.findIndex(b=>b.id==='how-to-draw-kawaii')+1,books.findIndex(b=>b.id==='cozy-love-valentines-coloring-book'));
- assert.equal(books.at(-1).id,'cool-car-wheels-coloring-book');
+ assert.equal(books.at(-1).id,'how-to-draw-winter-things');
  assert.equal(document.querySelector('.product-copy h1').textContent,kawaii.fullTitle);
  assert.equal(kawaii.projectCount,50);assert.equal(kawaii.stepsPerProject,16);
  assert.equal(kawaii.previewPages.length,6);
@@ -131,6 +132,27 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(books.find(b=>b.id==='how-to-draw-everything-chibi').pageCount,undefined);
  assert.equal(books.find(b=>b.id==='how-to-draw-vehicles').pageCount,undefined);
 
- const {unmountMotion}=await import('../src/motion.js');unmountMotion();
+ const winter=books.find(b=>b.id==='how-to-draw-winter-things');
+ assert.ok(winter,'Winter book should be present');
+ assert.equal(winter.title,'How to Draw Winter Things');
+ assert.match(winter.fullTitle,/310 Easy Step-by-Step Kawaii Drawings/);
+ assert.equal(winter.projectCount,310);
+ assert.equal(winter.coverWidth,1103);assert.equal(winter.coverHeight,1426);
+ assert.equal(visibleBooks.length,9);
+ assert.equal(visibleBooks.at(-1).id,winter.id);
+ assert.equal(visibleBooks.filter(b=>b.id===winter.id).length,1);
+ location.hash='/books';window.dispatchEvent(new window.Event('hashchange'));
+ const winterCard=document.querySelector('.book-title[href="#/books/how-to-draw-winter-things"]');
+ assert.ok(winterCard);
+ assert.equal(winterCard.textContent,'How to Draw Winter Things ↗');
+ location.hash='/books/how-to-draw-winter-things';window.dispatchEvent(new window.Event('hashchange'));
+ assert.equal(document.querySelector('.product-copy h1').textContent,winter.fullTitle);
+ assert.ok(document.querySelector('.winter-spotlight'),'Winter-only detail section should appear');
+ assert.match(document.querySelector('.book-description').textContent,/handmade card/);
+ assert.equal(document.querySelector('.product-cover img').getAttribute('width'),'1103');
+ assert.equal(document.querySelectorAll('.inside-gallery button').length,6);
+ location.hash='/books/cozy-love-valentines-coloring-book';window.dispatchEvent(new window.Event('hashchange'));
+ assert.equal(document.querySelector('.winter-spotlight'),null,'Winter-only content must not appear on other book pages');
+  const {unmountMotion}=await import('../src/motion.js');unmountMotion();
  await window.happyDOM.abort();
 });
