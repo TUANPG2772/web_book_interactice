@@ -1,0 +1,39 @@
+/* Winter Scene Maker: scoped styles, no effect on existing book layouts. */
+.scene-feature{background:linear-gradient(135deg,#e2f5ff,#f6efff);border-radius:45px;margin:18px;padding:70px max(4vw,24px);color:#2d365c}
+.scene-feature h2{font-size:clamp(2rem,4vw,4rem);margin-bottom:24px}
+.scene-feature p{max-width:720px;font-size:1.06rem}
+.scene-feature .button{margin:16px 0 28px}
+.scene-feature-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:20px}
+.scene-feature-steps span{padding:18px;border-radius:17px;background:#fff;border:2px solid #b4dce8;font-weight:700;text-align:center}
+.scene-maker{background:#fffdf9;min-height:100vh;padding-top:125px}
+.scene-maker>h1{font-size:clamp(2.5rem,5vw,5rem);margin-top:35px}
+.scene-intro{font-size:clamp(1rem,2vw,1.4rem);font-weight:700}
+.scene-privacy{color:#3e766b;font-weight:600}
+.scene-layout{display:grid;grid-template-columns:minmax(270px,390px) minmax(0,1fr);gap:clamp(18px,3vw,42px);align-items:start;margin-top:45px}
+.scene-controls{display:grid;gap:16px}
+.scene-panel{padding:22px;background:#f3f6ff;border:2px solid #d7dcef;border-radius:20px}
+.scene-panel h2{font-size:1.4rem;letter-spacing:-.04em;margin-bottom:12px;line-height:1.2}
+.scene-panel p{font-size:.85rem;color:#4c5167;line-height:1.55;margin:12px 0 0}
+.scene-panel label:not(.scene-upload){display:block;font-size:.9rem;font-weight:600;margin:16px 0 8px}
+.scene-panel input[type=range]{width:100%;accent-color:#dd508e}
+.scene-upload{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#432c70;color:white;padding:14px;border-radius:10px;cursor:pointer;font-weight:700;margin:10px 0}
+.scene-upload-light{background:#fff;color:#372951;border:2px solid #a69ac5}
+.scene-upload input{position:absolute;width:1px;height:1px;opacity:0}
+.scene-upload:focus-within{outline:3px solid #c35596;outline-offset:3px}
+.scene-choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.scene-choices button,.scene-actions button{font-size:.84rem;border:1.5px solid #aea1c0;background:#fff;border-radius:9px;padding:11px;min-height:43px;font-weight:700}
+.scene-choices button[aria-pressed=true]{background:#e4faf1;border-color:#319b85;box-shadow:inset 0 0 0 1px #319b85}
+.scene-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.scene-actions button{flex:1;white-space:nowrap}
+.scene-actions button:disabled{opacity:.4;cursor:default}
+.scene-panel #scene-save{background:#d34381;color:white;border-color:#d34381}
+.scene-panel #scene-status{font-weight:600;color:#3e766b}
+.scene-preview{min-width:0;background:#e5f5fd;padding:clamp(12px,2vw,22px);border-radius:24px;border:2px solid #badce8;position:sticky;top:30px;display:flex;flex-direction:column;gap:12px}
+.scene-preview>strong{font-size:1.2rem}
+.scene-preview>span{color:#5e6181;font-size:.9rem}
+#scene-canvas{width:100%;height:auto;display:block;background:#fff;border-radius:12px;border:1px solid #aec6d3;touch-action:none;cursor:grab;max-height:75vh;object-fit:contain}
+#scene-canvas:active{cursor:grabbing}
+.scene-preview small{font-size:.78rem;color:#656b78;line-height:1.5}
+@media(max-width:850px){.scene-layout{grid-template-columns:1fr}.scene-preview{position:static;order:-1}.scene-feature-steps{grid-template-columns:1fr 1fr}.scene-maker{padding-top:110px}}
+@media(max-width:500px){.scene-feature{margin:6px;padding:35px 19px;border-radius:25px}.scene-feature-steps{gap:7px}.scene-feature-steps span{padding:11px;font-size:.76rem}.scene-panel{padding:17px}.scene-maker{padding-left:14px;padding-right:14px}}
+@media print{body>*:not(#scene-print-root){display:none!important}#scene-print-root{display:block!important}}
