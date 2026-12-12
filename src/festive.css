@@ -17,26 +17,3 @@
 body:has(dialog[open]) .holiday-snow{opacity:0}
 @media(max-width:600px){.holiday-tree{width:91px;right:1px;bottom:3px}.holiday-snow-toggle{right:92px;bottom:15px;font-size:.67rem;min-height:32px;padding:6px 9px}.holiday-snow{opacity:.72}}
 @media(prefers-reduced-motion:reduce){.holiday-snow{display:none!important}.holiday-tree,.holiday-snow-toggle{animation:none;transition:none}}
-
-
-/* Occasionally a tiny gift-delivery parade crosses the top of the site.
-   Two 11s flights per 70s loop, with quiet gaps and a mirrored return. */
-.holiday-sleigh{position:fixed;left:0;top:clamp(108px,18svh,230px);width:clamp(315px,42vw,600px);aspect-ratio:860/230;pointer-events:none;user-select:none;z-index:21;opacity:0;transform:translate3d(-115%,0,0);animation:holiday-sleigh-route 70s linear infinite;will-change:transform,opacity;filter:drop-shadow(0 5px 5px #32264c3b)}
-.holiday-sleigh[hidden]{display:none!important}
-.holiday-sleigh-art{width:100%;height:auto;transform-origin:center;animation:holiday-sleigh-face 70s steps(1,end) infinite}
-.holiday-sleigh-art svg{display:block;width:100%;height:auto;overflow:visible}
-.holiday-deer-bounce{animation:holiday-reindeer-hop 1.2s ease-in-out infinite;animation-delay:var(--deer-delay);transform-box:fill-box;transform-origin:center}
-@keyframes holiday-reindeer-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes holiday-sleigh-face{0%,54.99%{transform:scaleX(1)}55%,100%{transform:scaleX(-1)}}
-@keyframes holiday-sleigh-route{
-  0%,2%{opacity:0;transform:translate3d(-116%,0,0)}
-  3%{opacity:1}
-  19%{opacity:1;transform:translate3d(calc(100vw + 14%),-22px,0)}
-  20%,55%{opacity:0;transform:translate3d(calc(100vw + 14%),-22px,0)}
-  56%{opacity:1;transform:translate3d(calc(100vw + 14%),38px,0)}
-  72%{opacity:1;transform:translate3d(-116%,10px,0)}
-  73%,100%{opacity:0;transform:translate3d(-116%,10px,0)}
-}
-body:has(dialog[open]) .holiday-sleigh{display:none}
-@media(max-width:600px){.holiday-sleigh{top:clamp(95px,17svh,175px);width:min(78vw,380px);filter:drop-shadow(0 3px 3px #32264c25)}}
-@media(prefers-reduced-motion:reduce){.holiday-sleigh,.holiday-deer-bounce{display:none!important;animation:none!important}}
