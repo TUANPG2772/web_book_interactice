@@ -165,7 +165,7 @@ html:not(.motion-ready) .shelf-cta{opacity:1;transform:translate(-50%,0)}
 .shelf-shop-actions .shelf-demo{opacity:1}
 @media(hover:hover) and (pointer:fine){
  .shelf-body{height:auto;padding-bottom:16px}
- .shelf-body>p{min-height:0}
+ .shelf-body>p{min-height:5.5em}
  .shelf-shop-actions{position:static;left:auto;right:auto;bottom:auto;flex-shrink:0;max-height:0;min-height:0;overflow:hidden;margin:0;padding:0 8px;background:#fffdf7;border-radius:13px;opacity:0;transform:none;pointer-events:none;transition:max-height .3s ease,padding .3s ease,margin-top .3s ease,opacity .2s ease}
  .shelf-body:hover .shelf-shop-actions,.shelf-body:focus-within .shelf-shop-actions{max-height:155px;margin-top:12px;padding:8px;opacity:1;pointer-events:auto}
  .shelf-shop-actions .shelf-buy{background:#35245f;color:#fff}
@@ -175,4 +175,9 @@ html:not(.motion-ready) .shelf-cta{opacity:1;transform:translate(-50%,0)}
  .shelf-shop-actions{position:static;opacity:1;transform:none;pointer-events:auto}
  .shelf-shop-actions>a,.shelf-shop-actions>button{min-height:44px;padding:6px;font-size:.78rem}
  .shelf-body>p{min-height:0}
+}
+
+/* Larger cover presentation, with the same compact-to-expanded hover behavior. */
+@media(min-width:801px) and (hover:hover) and (pointer:fine){
+ .shelf-card{width:clamp(285px,28vw,435px)}
 }
