@@ -263,9 +263,8 @@ export const books=[
     "coverImage": "./assets/covers/how-to-draw-winter-things.webp",
     "coverWidth": 1103,
     "coverHeight": 1426,
-    "amazonUrl": null,
+    "amazonUrl": "https://www.amazon.com/dp/B0HTVRMPNR",
     "price": null,
-    "availability": "Amazon purchase link coming soon.",
     "featured": true,
     "previewPages": [
       "bear",
@@ -326,8 +325,7 @@ export const books=[
     "coverWidth": 842,
     "coverHeight": 842,
     "price": null,
-    "amazonUrl": null,
-    "availability": "Amazon purchase link coming soon.",
+    "amazonUrl": "https://www.amazon.com/dp/B0HSSR3LLP",
     "featured": true,
     "previewPages": [
       "flower",
@@ -479,8 +477,7 @@ export const books=[
     "coverWidth": 1254,
     "coverHeight": 1254,
     "price": null,
-    "amazonUrl": null,
-    "availability": "Amazon purchase link coming soon.",
+    "amazonUrl": "https://www.amazon.com/dp/B0HSSN5NLN",
     "featured": true,
     "previewPages": [
       "bunny",
