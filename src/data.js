@@ -117,8 +117,7 @@ export const books=[
     "coverWidth": 1254,
     "coverHeight": 1254,
     "price": null,
-    "amazonUrl": null,
-    "availability": "Amazon purchase link coming soon.",
+    "amazonUrl": "https://www.amazon.com/dp/B0HRB768TV",
     "featured": true,
     "previewPages": [
       "fish",
