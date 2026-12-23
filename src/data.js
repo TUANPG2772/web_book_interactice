@@ -635,6 +635,20 @@ const advancedPerBook={
  'cozy-love-valentines-coloring-book':['lotus-mandala','art-nouveau-butterfly']
 };
 for(const b of books)if(advancedPerBook[b.id])b.previewPages.push(...advancedPerBook[b.id]);
+// New ornamental pages append after all existing slots.
+const ornamentPerBook={
+ 'how-to-draw-vehicles':['dream-balloon'],
+ 'how-to-draw-everything-ocean':['ocean-turtle-mosaic'],
+ 'k-pop-warrior-coloring-book':['royal-peacock'],
+ 'how-to-draw-everything-chibi':['enchanted-elephant','royal-peacock'],
+ 'how-to-draw-winter-things':['dream-balloon'],
+ 'how-to-draw-fashion':['royal-peacock'],
+ 'how-to-draw-kawaii':['enchanted-elephant'],
+ 'cozy-love-valentines-coloring-book':['royal-peacock','dream-balloon'],
+ 'cool-car-wheels-coloring-book':['dream-balloon']
+};
+for(const b of books)if(ornamentPerBook[b.id])b.previewPages.push(...ornamentPerBook[b.id]);
+
 // Only curated detailed/advanced designs are offered for coloring. Retain the
 // previous storage slots so existing artwork never receives another page's paint.
 for(const b of books){
@@ -659,3 +673,4 @@ export const pageNames={
 };
 
 Object.assign(pageNames,Object.fromEntries(Object.entries({...DETAILED_PAGES,...ADVANCED_PAGES}).map(([id,meta])=>[id,meta.title])));
+

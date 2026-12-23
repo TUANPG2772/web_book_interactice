@@ -4,7 +4,11 @@ export const ADVANCED_PAGES={
  'lotus-mandala':{title:'Celestial lotus mandala',book:'cozy-love-valentines-coloring-book',caption:'Layered lotus petals, jewel motifs and intricate radial ornament'},
  'moonlit-owl':{title:'Moonlit woodland owl',book:'k-pop-warrior-coloring-book',caption:'An ornamental owl surrounded by moon phases, leaves and blossoms'},
  'koi-lotus-pond':{title:'Koi and lotus sanctuary',book:'how-to-draw-everything-ocean',caption:'Two patterned koi, water lilies and flowing botanical details'},
- 'art-nouveau-butterfly':{title:'Art Nouveau butterfly',book:'how-to-draw-fashion',caption:'An ornate symmetrical butterfly framed by botanical stained glass'}
+ 'art-nouveau-butterfly':{title:'Art Nouveau butterfly',book:'how-to-draw-fashion',caption:'An ornate symmetrical butterfly framed by botanical stained glass'},
+ 'royal-peacock':{title:'Royal peacock garden',book:'how-to-draw-fashion',caption:'Radiant feather eyes, jewel tones and floral ornamental borders'},
+ 'enchanted-elephant':{title:'Enchanted elephant medallion',book:'how-to-draw-everything-chibi',caption:'Intricate ear mosaics, floral details and jeweled forehead ornaments'},
+ 'ocean-turtle-mosaic':{title:'Ocean turtle mosaic',book:'how-to-draw-everything-ocean',caption:'A sea turtle with concentric shell jewels, ocean flowers and patterned flippers'},
+ 'dream-balloon':{title:'Dreamscape balloon tapestry',book:'how-to-draw-vehicles',caption:'A jewel-filled balloon floating over ornamental clouds and flowering hills'}
 };
 const colors={ink:'#342d3e',cream:'#fff1c7',white:'#fdfbf0',gold:'#e5b956',amber:'#f6cf7b',coral:'#e57985',rose:'#da95b9',pink:'#f1b8ce',plum:'#9d6da5',violet:'#b0a2d5',blue:'#78b7d8',deep:'#6684ae',teal:'#67b7b4',mint:'#9bceb2',leaf:'#64a78c',darkleaf:'#4c8479',sand:'#d9bb91',brown:'#ac826e',peach:'#efb08a'};
 const N=v=>Number(v.toFixed(2));
@@ -244,5 +248,175 @@ export function advancedArtwork(kind){
   jewel('bottom-center-jewel',200,367,13,20,'rose');
   for(let i=0;i<5;i++){let x=172+i*14;e('bottom-jewel-'+i,x,390,4.6,4.6,i%2?'teal':'gold');}
  }
+ // A tile is a closed annular wedge. Its inset gemstone and bead sit well
+ // inside the tile, so borders and every ornamental cell remain colorable.
+ const tile=(id,lo,hi,a,b,t,fill,gem='cream',bead='gold')=>{
+  const q=(rad,deg)=>pt(rad,deg);
+  p(id,'M'+q(lo,a)+'L'+q(hi,a)+'A'+hi+' '+hi+' 0 0 1 '+q(hi,b)+'L'+q(lo,b)+'A'+lo+' '+lo+' 0 0 0 '+q(lo,a)+'Z',fill,t);
+  const mid=(a+b)/2,rad=(lo+hi)/2,rot=t+' rotate('+mid+')';
+  const w=Math.min((hi-lo)*.28,rad*Math.sin((b-a)*Math.PI/360)*.47);
+  e(id+'-gem',rad,0,(hi-lo)*.30,w,gem,rot);
+  if(w>=3.5&&!id.startsWith('shell-rim-'))e(id+'-bead',rad,0,(hi-lo)*.15,w*.55,bead,rot);
+ };
+ const palette2=['teal','rose','gold','violet','blue','mint','coral'];
+ function borderBeads(id,x1,y1,x2,y2,count){
+  for(let i=0;i<count;i++){const k=(i+.5)/count,x=N(x1+(x2-x1)*k),y=N(y1+(y2-y1)*k);e(id+'-'+i,x,y,3.8,3.8,palette2[i%palette2.length]);}
+ }
+ if(kind==='royal-peacock'){
+  frame('peacock-frame','deep');
+  p('peacock-arch','M34 383V197Q34 42 200 33Q366 42 366 197V383Z','cream');
+  const T='translate(200 233)';
+  // A radial fan with separate feather borders, inner eyes and fine veins.
+  for(let i=0;i<18;i++){
+   const a=-119+i*14, t=T+' rotate('+a+')', hue=palette2[i%palette2.length];
+   p('fan-feather-'+i,'M0 -52C-16 -90-24 -137 0 -168C24 -137 16 -90 0 -52Z',hue,t);
+   p('fan-vein-'+i,'M0 -67Q-11 -103 0 -153Q11 -103 0 -67Z','mint',t);
+   e('fan-eye-outer-'+i,0,-134,10.5,17,'gold',t);
+   e('fan-eye-inner-'+i,0,-134,6.8,11,'deep',t);
+   e('fan-eye-core-'+i,0,-134,3.4,6.2,'rose',t);
+   if(i>0&&i<17)jewel('fan-tip-'+i,0,-157,3.4,5.2,'cream',t);
+   jewel('fan-base-'+i,0,-91,3.3,9,'teal',t);
+   stroke('M-10 -117L-16 -128M10 -117L16 -128M-6 -100L-12 -109M6 -100L12 -109',t,.8);
+  }
+  for(let i=0;i<13;i++){
+   const a=-108+i*18,t=T+' rotate('+a+')';
+   p('inner-plume-'+i,'M0 -28Q-15 -53 -9 -83Q0 -105 9 -83Q15 -53 0 -28Z',i%2?'blue':'teal',t);
+   jewel('inner-plume-eye-'+i,0,-77,6.2,11.2,i%2?'amber':'violet',t);
+   e('inner-plume-core-'+i,0,-77,3,4.8,'cream',t);
+   if(i!==5&&i!==6)e('inner-plume-line-'+i,0,-57,3.3,5.5,'mint',t);
+  }
+  // Ground and decorative botanical margins.
+  p('peacock-perch','M33 344Q111 329 181 351Q278 336 367 349V383H33Z','sand');
+  for(let j=0;j<2;j++){const t=j?'translate(400 0) scale(-1 1)':'';
+   p('peacock-vine-'+j,'M49 379Q74 336 50 292L55 290Q83 339 55 382Z','darkleaf',t);
+   [[53,363,-15,-15],[63,344,18,-12],[60,327,-15,-15],[55,309,15,-11]].forEach((x,i)=>leaf('peacock-leaf-'+j+'-'+i,...x,'leaf',t));
+   blossom('peacock-flower-'+j,79,365,16,'rose',8,t);
+   blossom('peacock-bud-'+j,47,292,10,'gold',6,t);
+  }
+  // Central bird: graceful neck, crown and distinct overlapping breast scales.
+  p('peacock-body','M184 214Q164 231 163 272Q153 320 200 344Q236 344 237 307Q229 280 214 261Q205 242 208 215Z','deep');
+  p('peacock-wing','M184 272Q166 296 189 323Q213 335 224 306Q219 285 184 272Z','teal');
+  for(let i=0;i<5;i++){const y=285+i*7.1, x=191+i*1.8; p('wing-strip-'+i,'M'+(x-9)+' '+y+'Q'+x+' '+(y-6)+' '+(x+15)+' '+(y-1)+'Q'+(x+7)+' '+(y+5)+' '+(x-9)+' '+y+'Z',palette2[i]);}
+  p('peacock-neck','M178 251Q170 213 177 179Q186 161 203 170Q218 180 205 200Q197 216 208 245Q190 258 178 251Z','blue');
+  for(let i=0;i<4;i++){const y=207+i*10; e('neck-jewel-'+i,190,y,5.5,4,'gold');}
+  e('bird-face',192,176,18,18,'teal');p('beak','M205 172L225 178 205 183Z','amber');e('bird-eye',198,173,5.2,5.2,'cream');e('bird-pupil',199,173,2.2,2.2,'ink');
+  for(let i=0;i<5;i++){const x=176+i*8; stroke('M192 160Q'+x+' 150 '+x+' 139','',1.15);e('crest-gem-'+i,x,137+Math.abs(i-2)*2,3.5,5.7,'gold');}
+  p('leg-l','M189 337L185 356 177 360 193 360 195 339Z','gold');p('leg-r','M207 338L212 356 222 360 207 360 202 340Z','gold');
+  borderBeads('perch-beads',115,371,285,371,14);
+ }
+ if(kind==='enchanted-elephant'){
+  frame('elephant-frame','rose');
+  p('elephant-field','M34 382V155Q34 61 200 31Q366 61 366 155V382Z','cream');
+  // Decorative border around the animal (top arch and bottom floral garland).
+  for(let i=4;i<11;i++){const a=-170+i*11.4,[dx,dy]=pol(150,a);star('elephant-sky-'+i,200+dx,193+dy,5,i%2?'gold':'rose');}
+  borderBeads('elephant-base',48,387,352,387,27);
+  for(let side=0;side<2;side++){
+   const t=side?'translate(400 0) scale(-1 1)':'';
+   p('elephant-ear-'+side,'M142 119Q82 57 48 109Q25 142 47 227Q65 294 118 314Q147 303 162 254L167 154Z','violet',t);
+   p('ear-inner-'+side,'M140 135Q90 85 60 125Q44 148 60 219Q75 272 115 290Q137 274 144 244L151 154Z','rose',t);
+   // Concentric decorative floral medallions on each ear.
+   const U=(t?t+' ':'')+'translate(94 193)';
+   e('ear-disc-'+side,94,193,44,56,'deep',t);
+   for(let i=0;i<16;i++)tile('ear-tile-'+side+'-'+i,18,42,i*22.5,(i+1)*22.5,U,palette2[(i+side)%7],'cream','gold');
+   blossom('ear-flower-'+side,94,193,18,'pink',8,t);
+   [[78,123],[53,164],[58,224],[74,260],[101,273]].forEach(([x,y],i)=>jewel('ear-rim-'+side+'-'+i,x,y,5,8,'gold',t));
+   // Lower carved flower and foliage.
+   p('elephant-corner-stem-'+side,'M44 366Q65 338 109 324L112 329Q68 345 51 369Z','darkleaf',t);
+   [[53,353,-11,-16],[63,344,10,-15],[76,339,-9,-17],[94,331,9,-12],[100,335,16,15]].forEach((a,i)=>leaf('elephant-corner-leaf-'+side+'-'+i,...a,'leaf',t));
+   blossom('elephant-corner-blossom-'+side,75,368,17,'pink',8,t);
+   blossom('elephant-bloom-small-'+side,113,356,12,'gold',6,t);
+  }
+  // Broad forehead, cheeks and downturned trunk.
+  p('elephant-head','M200 82Q151 80 132 128Q115 165 130 221Q142 249 170 250Q178 270 177 300Q174 331 193 359Q213 379 241 357Q252 346 244 334Q237 325 231 336Q222 348 209 337Q198 325 204 303L224 251Q258 248 270 221Q285 165 268 128Q249 80 200 82Z','blue');
+  p('forehead-panel','M200 96Q163 99 148 136Q139 159 151 178L200 208 249 178Q261 159 252 136Q237 99 200 96Z','gold');
+  for(let i=0;i<12;i++){const t='translate(200 145) rotate('+(i*30)+')';petal('forehead-petal-'+i,8,41,10,i%2?'teal':'rose',t,'cream');}
+  e('forehead-gem-ring',200,145,10,10,'deep');e('forehead-gem',200,145,5.5,5.5,'rose');
+  for(let side=0;side<2;side++){
+   const t=side?'translate(400 0) scale(-1 1)':'';
+   p('elephant-eye-panel-'+side,'M136 189Q154 173 176 193Q157 209 139 204Z','cream',t);
+   e('elephant-eye-'+side,154,193,5.4,7,'ink',t);e('elephant-glint-'+side,152,190,1.8,2,'white',t);
+   stroke('M136 185Q155 167 176 187',t,1.3);
+   p('tusk-'+side,'M161 231Q130 259 126 283Q151 274 173 241Z','white',t);
+   [[144,211],[153,222],[166,217],[175,229]].forEach(([x,y],i)=>jewel('cheek-jewel-'+side+'-'+i,x,y,3.5,5.6,i%2?'rose':'gold',t));
+  }
+  for(let i=0;i<9;i++){const y=210+i*13;let x=200-i*.95;const w=12-i*.36;
+   p('trunk-band-'+i,'M'+N(x-w)+' '+y+'Q'+x+' '+(y+5)+' '+N(x+w)+' '+y+'L'+N(x+w-1)+' '+(y+5)+'Q'+x+' '+(y+10)+' '+N(x-w+1)+' '+(y+5)+'Z',palette2[i%7]);
+   if(i<8)e('trunk-bead-'+i,x,y+10,3.1,3.2,'gold');
+  }
+  e('trunk-tip',240,345,4,5,'deep');
+ }
+ if(kind==='ocean-turtle-mosaic'){
+  frame('ocean-frame','deep');
+  r('sea-field',30,31,340,358,17,'blue');
+  // Seaweed and an underwater floral border.
+  for(let side=0;side<2;side++){const t=side?'translate(400 0) scale(-1 1)':'';
+   p('kelp-'+side,'M55 378Q35 315 62 267Q78 239 49 208L55 204Q90 240 69 275Q45 320 62 378Z','darkleaf',t);
+   [[55,362,-18,-20],[54,338,20,-18],[54,315,-18,-20],[63,291,17,-15],[72,269,17,-23],[67,244,-15,-20],[57,224,-14,-13]].forEach((a,i)=>leaf('kelp-leaf-'+side+'-'+i,...a,i%2?'mint':'leaf',t));
+   blossom('sea-bloom-'+side,81,356,18,'coral',8,t);
+   blossom('sea-bloom-upper-'+side,54,89,14,'rose',7,t);
+   for(let i=0;i<9;i++)e('sea-bubble-'+side+'-'+i,43+(i%3)*10,115+i*9,2.6+(i%3)*.7,2.6+(i%3)*.7,'white',t);
+   // Four flowing flippers, each with patterned mosaic cells.
+   p('front-flipper-'+side,'M135 135Q82 102 69 135Q59 159 92 208Q112 223 136 198L151 165Z','teal',t);
+   p('back-flipper-'+side,'M143 273Q87 278 93 321Q98 338 132 317L159 294Z','mint',t);
+   [[89,145],[100,150],[83,162],[96,169],[109,165],[97,185],[111,184],[108,202],[123,192]].forEach(([x,y],i)=>{if(i<6)jewel('flipper-tile-'+side+'-'+i,x,y,4.8,7.3,palette2[i%7],t);});
+   [[110,299],[119,290],[122,308],[137,293]].forEach(([x,y],i)=>{if(i<3)jewel('rear-tile-'+side+'-'+i,x,y,4.5,6.5,palette2[i%7],t);});
+  }
+  p('turtle-tail','M189 303Q180 338 200 354Q220 337 211 303Z','leaf');
+  p('turtle-head','M175 128Q158 114 163 85Q169 56 200 55Q231 56 237 85Q242 114 225 128Z','mint');
+  for(let i=0;i<5;i++)jewel('head-pattern-'+i,180+i*10,79+Math.abs(i-2)*3,3.8,5.4,'gold');
+  e('turtle-eye-left',176,98,7,7,'cream');e('turtle-eye-right',224,98,7,7,'cream');e('left-pupil',176,98,3.2,3.2,'ink');e('right-pupil',224,98,3.2,3.2,'ink');
+  stroke('M189 107Q200 113 211 107','',1.4);
+  // Mosaic shell: three rings of distinct radial cells, in an oval silhouette.
+  const T='translate(200 220) scale(1 1.13)';
+  e('shell-border',200,220,98,111,'deep');
+  for(let i=0;i<24;i++)tile('shell-rim-'+i,80,96,i*15,(i+1)*15,T,palette2[i%7],'cream','rose');
+  for(let i=0;i<16;i++)tile('shell-main-'+i,47,79,i*22.5,(i+1)*22.5,T,palette2[(i+2)%7],'mint','gold');
+  for(let i=0;i<12;i++)tile('shell-heart-'+i,17,46,i*30,(i+1)*30,T,palette2[(i+4)%7],'cream','teal');
+  e('shell-core',200,220,17,19.2,'gold');blossom('shell-core-flower',200,220,14,'rose',8);
+  borderBeads('ocean-floor',124,376,276,376,13);
+ }
+ if(kind==='dream-balloon'){
+  frame('balloon-frame','violet');
+  p('sky-panel','M33 383V160Q33 45 200 32Q367 45 367 160V383Z','blue');
+  // Stained-glass sunrise and corner rosettes.
+  for(let side=0;side<2;side++){const t=side?'translate(400 0) scale(-1 1)':'';
+   blossom('sky-rosette-'+side,62,75,19,'rose',9,t);
+   for(let i=0;i<6;i++)star('sky-star-'+side+'-'+i,48+((i*13)%37),106+i*26,4+(i%2),'gold',t);
+   p('cloud-'+side,'M38 272Q42 253 57 259Q62 244 79 249Q91 237 104 254Q119 250 126 265Q141 268 137 280H38Z','white',t);
+   [[47,273],[66,263],[86,255],[105,266],[123,273]].forEach(([x,y],i)=>e('cloud-gem-'+side+'-'+i,x,y,3.7,3.7,'violet',t));
+   p('corner-hill-'+side,'M33 383V351Q76 299 131 349L151 383Z','mint',t);
+   p('hill-ribbon-'+side,'M33 377Q74 340 128 363L137 376Z','leaf',t);
+   blossom('hill-bloom-'+side,68,350,14,'gold',8,t);
+   [[44,377,12,-17],[77,372,12,-14],[104,373,-8,-14]].forEach((a,i)=>leaf('hill-leaf-'+side+'-'+i,...a,'darkleaf',t));
+  }
+  // Curved patchwork balloon: every patch is a closed panel between two
+  // adjacent curved latitude/longitude boundaries.
+  const levelY=[51,64,84,109,138,168,198,227,252,273];
+  const width=[20,61,96,116,122,115,101,80,58,34],cols=9;
+  for(let row=0;row<levelY.length-1;row++){
+   const y0=levelY[row],y1=levelY[row+1],w0=width[row],w1=width[row+1],ym=(y0+y1)/2;
+   const xAt=(w,j)=>N(200+w*(2*j/cols-1));
+   for(let j=0;j<cols;j++){
+    const a=xAt(w0,j),b=xAt(w0,j+1),c=xAt(w1,j+1),d=xAt(w1,j);
+    p('balloon-panel-'+row+'-'+j,'M'+a+' '+y0+'H'+b+'Q'+N((b+c)/2)+' '+ym+' '+c+' '+y1+'H'+d+'Q'+N((d+a)/2)+' '+ym+' '+a+' '+y0+'Z',palette2[(j+row)%7]);
+    const x=(a+b+c+d)/4,insideW=(b-a+c-d)/4;
+    if(insideW>5&&row<8){
+     jewel('balloon-jewel-'+row+'-'+j,N(x),ym,N(insideW*.58),N((y1-y0)*.29),'cream');
+     if(row>=2&&row<=6)e('balloon-bead-'+row+'-'+j,N(x),ym,N(insideW*.26),N((y1-y0)*.15),'gold');
+    }
+   }
+  }
+  e('balloon-crown',200,51,20,5,'gold');
+  r('balloon-neck',166,273,68,14,5,'deep');
+  for(let j=0;j<7;j++)e('neck-stud-'+j,174+j*8.5,280,2.8,2.8,'gold');
+  p('left-rope','M171 285L181 319H187L177 285Z','sand');p('right-rope','M229 285L219 319H213L223 285Z','sand');
+  p('basket','M168 315H232L226 353Q200 362 174 353Z','brown');
+  for(let row=0;row<4;row++)for(let j=0;j<6;j++)if(!(row>=2&&(j===2||j===3)))r('basket-weave-'+row+'-'+j,175+j*8.5+(row%2)*2,321+row*7.2,7.2,5.7,1.2,(j+row)%2?'sand':'gold');
+  r('basket-top',164,312,72,9,4,'gold');
+  blossom('basket-medallion',200,341,9,'rose',6);
+  borderBeads('balloon-bottom',147,376,253,376,9);
+ }
+
  const occluded=new Set(['tail-feather-2']);return {regions:regions.filter(x=>!occluded.has(x.id)),details};
 }
+
