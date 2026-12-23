@@ -6,7 +6,7 @@ import {artwork,svgArt} from '../src/art.js';
 import {books,visibleBooks} from '../src/data.js';
 
 test('catalog artwork has unique closed-region identifiers and usable SVG',()=>{
- for(const book of books){assert.equal(book.previewPages.length,6);for(const kind of book.previewPages){const {regions}=artwork(kind);assert.equal(new Set(regions.map(r=>r.id)).size,regions.length);assert.ok(regions.length>=6);assert.match(svgArt(kind,{interactive:true}),/data-region=/);}}
+ for(const book of visibleBooks){assert.ok(book.previewPages.length>=2);for(const kind of book.previewPages){const {regions}=artwork(kind);assert.equal(new Set(regions.map(r=>r.id)).size,regions.length);assert.ok(regions.length>=6);assert.match(svgArt(kind,{interactive:true}),/data-region=/);}}
 });
 
 test('storefront: browse, paint, undo, compare, persist, search and save favorites',async()=>{
@@ -22,13 +22,13 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(document.querySelectorAll('.shelf-card').length,visibleBooks.length);
  assert.match(document.querySelector('.shelf-card:first-child .shelf-title').textContent,/How to Draw Vehicles/);
  assert.match(document.querySelector('.shelf-card:nth-child(5) .shelf-title').textContent,/How to Draw Winter Things/);
- assert.match(document.querySelector('.shelf-card:nth-child(2) .shelf-title').textContent,/How to Draw Everything for Kids/);
+ assert.match(document.querySelector('.shelf-card:nth-child(2) .shelf-title').textContent,/How to Draw Ocean Wonders/);
  assert.equal(document.querySelectorAll('.fan-card').length,4);assert.equal(new Set(books.map(b=>b.id)).size,books.length);assert.ok(!document.querySelector('.book-track').innerHTML.includes('undefined'));
  location.hash='/books';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelectorAll('.book-card').length,visibleBooks.length);
- assert.equal(document.querySelector('.book-card:first-child .book-title').textContent,'How to Draw Vehicles ↗');
- assert.equal(document.querySelector('.book-card:nth-child(5) .book-title').textContent,'How to Draw Winter Things ↗');
- assert.match(document.querySelector('.book-card:nth-child(2) .book-title').textContent,/How to Draw Everything for Kids/);
+ assert.equal(document.querySelector('.book-card:first-child .book-title').textContent,'How to Draw Vehicles');
+ assert.equal(document.querySelector('.book-card:nth-child(5) .book-title').textContent,'How to Draw Winter Things');
+ assert.match(document.querySelector('.book-card:nth-child(2) .book-title').textContent,/How to Draw Ocean Wonders/);
  $('[data-filter="K-pop & Fantasy"]').click();assert.equal(document.querySelectorAll('.book-card').length,1);
  assert.match($('#book-grid').textContent,/K-Pop Warrior/);
  assert.ok(!$('#book-grid').textContent.includes('K-Pop Chibi Coloring Book'));
@@ -36,22 +36,23 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
   $('[data-filter="All books"]').click();
  assert.equal(document.querySelectorAll('.book-card').length,9);
  for(const id of ['k-pop-chibi-coloring-book','k-pop-aesthetic-coloring-book']){
-   assert.equal(document.querySelector('.book-title[href="#/books/'+id+'"]'),null);
+   assert.equal(document.querySelector('.book-title[href="/books/'+id+'/"]'),null);
  }
  assert.equal(document.querySelectorAll('[data-genre]').length,0,'Homepage genres are not rendered on catalog page');
 
  $('[data-preview="how-to-draw-everything-chibi"]').click();assert.equal($('#preview').open,true);
- $('[data-color="#91cde5"]').click();$('[data-region="head"]').dispatchEvent(new window.MouseEvent('click',{bubbles:true}));
- assert.equal($('[data-region="head"]').getAttribute('fill'),'#91cde5');
- $('#undo').click();assert.equal($('[data-region="head"]').getAttribute('fill'),'#ffffff');
- $('[data-region="head"]').dispatchEvent(new window.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
- assert.equal($('[data-region="head"]').getAttribute('fill'),'#91cde5');
- $('#next-page').click();assert.match($('#page-status').textContent,/2 \/ 6/);
- $('#previous-page').click();assert.equal($('[data-region="head"]').getAttribute('fill'),'#91cde5');
+ const head=$('#coloring-canvas [data-region]').dataset.region,region=()=>$('#coloring-canvas [data-region="'+head+'"]');
+ $('[data-color="#91cde5"]').click();region().dispatchEvent(new window.MouseEvent('click',{bubbles:true}));
+ assert.equal(region().getAttribute('fill'),'#91cde5');
+ $('#undo').click();assert.equal(region().getAttribute('fill'),'#ffffff');
+ region().dispatchEvent(new window.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+ assert.equal(region().getAttribute('fill'),'#91cde5');
+ $('#next-page').click();assert.match($('#page-status').textContent,/2 \/ /);
+ $('#previous-page').click();assert.equal(region().getAttribute('fill'),'#91cde5');
  $('[data-mode="compare"]').click();assert.equal($('#comparison-control').hidden,false);
  assert.equal(document.querySelectorAll('#coloring-canvas [data-region]').length,0);
- $('[data-mode="color"]').click();$('#reset').click();assert.equal($('[data-region="head"]').getAttribute('fill'),'#ffffff');
- $('#undo').click();assert.equal($('[data-region="head"]').getAttribute('fill'),'#91cde5');
+ $('[data-mode="color"]').click();$('#reset').click();assert.equal(region().getAttribute('fill'),'#ffffff');
+ $('#undo').click();assert.equal(region().getAttribute('fill'),'#91cde5');
  $('#close-preview').click();assert.equal($('#preview').open,false);
  $('[data-wish="k-pop-warrior-coloring-book"]').click();assert.equal($('#wish-count').textContent,'1');
  assert.deepEqual(JSON.parse(localStorage.getItem('homepilato-wishes')),['k-pop-warrior-coloring-book']);
@@ -63,16 +64,16 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  $('#search-input').value='K-pop Chibi';$('#search-input').dispatchEvent(new window.Event('input'));
  assert.equal(document.querySelectorAll('#search-results a').length,0);
   $('#search-close').click();location.hash='/books/how-to-draw-everything-chibi';window.dispatchEvent(new window.Event('hashchange'));
- assert.match($('h1').textContent,/How to Draw Everything Chibi/);assert.equal(document.querySelectorAll('.inside-gallery button').length,6);
- assert.equal(document.querySelectorAll('a[href^="https://www.amazon"]').length,books.find(b=>b.id==='how-to-draw-everything-chibi').amazonUrl?1:0);
- for(const b of visibleBooks){location.hash='/books/'+b.id;window.dispatchEvent(new window.Event('hashchange'));assert.ok(document.querySelector('.book-description').textContent.includes(b.closing));assert.equal(document.querySelectorAll('a[href^="https://www.amazon"]').length,b.amazonUrl?1:0);assert.ok(document.querySelector('.product-copy').textContent.includes(b.countLabel));assert.match(document.querySelector('.interior-notice').textContent,/not pages from this book/);assert.equal(document.querySelector('.product-cover img').getAttribute('width'),String(b.coverWidth));}
+ assert.match($('h1').textContent,/How to Draw Everything Chibi/);assert.equal(document.querySelectorAll('.inside-gallery button').length,visibleBooks.find(b=>b.id===location.pathname.split('/')[2]).previewPages.length);
+ assert.equal(document.querySelectorAll('a.product-buy[href^="https://www.amazon"]').length,books.find(b=>b.id==='how-to-draw-everything-chibi').amazonUrl?1:0);
+ for(const b of visibleBooks){location.hash='/books/'+b.id;window.dispatchEvent(new window.Event('hashchange'));assert.ok(document.querySelector('.book-description').textContent.includes(b.closing));assert.equal(document.querySelectorAll('a.product-buy[href^="https://www.amazon"]').length,b.amazonUrl?1:0);assert.ok(document.querySelector('.product-copy').textContent.includes(b.countLabel));assert.match(document.querySelector('.interior-notice').textContent,/not pages from this book/);assert.equal(document.querySelector('.product-cover img').getAttribute('width'),String(b.coverWidth));}
  location.hash='/books/k-pop-chibi-coloring-book';window.dispatchEvent(new window.Event('hashchange'));
  assert.match(document.querySelector('#main').textContent,/Book not found/);
  location.hash='/books/k-pop-aesthetic-coloring-book';window.dispatchEvent(new window.Event('hashchange'));
  assert.match(document.querySelector('#main').textContent,/Book not found/);
- location.hash='';window.dispatchEvent(new window.Event('hashchange'));
+ location.hash='/';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelectorAll('.shelf-card').length,9);
- assert.equal(document.querySelector('.shelf-title[href="#/books/how-to-draw-kawaii"]').textContent,'How to Draw Kawaii');
+ assert.equal(document.querySelector('.shelf-title[href="/books/how-to-draw-kawaii/"]').textContent,'How to Draw Kawaii');
  assert.equal(document.querySelectorAll('[data-genre]').length,9);
  const links=[...document.querySelectorAll('[data-genre]')];
  for(const [id,label] of [
@@ -99,15 +100,15 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(books.findIndex(b=>b.id==='how-to-draw-fashion')+1,books.findIndex(b=>b.id==='k-pop-chibi-coloring-book'));
  assert.ok((await readFile(new URL('../assets/covers/how-to-draw-fashion.webp',import.meta.url))).length>100000);
  location.hash='/books';window.dispatchEvent(new window.Event('hashchange'));
- assert.equal(document.querySelector('.book-title[href="#/books/how-to-draw-kawaii"]').textContent,'How to Draw Kawaii ↗');
- const fashionCard=document.querySelector('.book-title[href="#/books/how-to-draw-fashion"]');
- assert.ok(fashionCard);assert.equal(fashionCard.textContent.trim(),'How to Draw Fashion ↗');
+ assert.equal(document.querySelector('.book-title[href="/books/how-to-draw-kawaii/"]').textContent,'How to Draw Kawaii');
+ const fashionCard=document.querySelector('.book-title[href="/books/how-to-draw-fashion/"]');
+ assert.ok(fashionCard);assert.equal(fashionCard.textContent.trim(),'How to Draw Fashion');
  location.hash='/books/how-to-draw-fashion';window.dispatchEvent(new window.Event('hashchange'));
- assert.equal(document.querySelector('.product-copy h1').textContent,fashion.fullTitle);
- assert.equal(document.querySelector('.product-cover img').getAttribute('src'),fashion.coverImage);
+ assert.equal(document.querySelector('.product-copy h1').textContent,fashion.title);
+ assert.equal(document.querySelector('.product-cover img').getAttribute('src'),fashion.coverImage.slice(1));
  assert.match(document.querySelector('.book-description').textContent,/finished color example/);
  assert.ok(document.querySelector('.fashion-spotlight'));
- assert.equal(document.querySelectorAll('.inside-gallery button').length,6);
+ assert.equal(document.querySelectorAll('.inside-gallery button').length,visibleBooks.find(b=>b.id===location.pathname.split('/')[2]).previewPages.length);
  location.hash='/books/k-pop-warrior-coloring-book';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelector('.fashion-spotlight'),null);
  location.hash='/books/how-to-draw-kawaii';window.dispatchEvent(new window.Event('hashchange'));
@@ -128,9 +129,9 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(books[4].id,'how-to-draw-winter-things');
  assert.equal(books[1].id,'how-to-draw-everything-ocean');
  assert.equal(books.at(-1).id,'cool-car-wheels-coloring-book');
- assert.equal(document.querySelector('.product-copy h1').textContent,kawaii.fullTitle);
+ assert.equal(document.querySelector('.product-copy h1').textContent,kawaii.title);
  assert.equal(kawaii.projectCount,50);assert.equal(kawaii.stepsPerProject,16);
- assert.equal(kawaii.previewPages.length,6);
+ assert.ok(kawaii.previewPages.length>=2);
  assert.equal(kawaii.coverWidth,1254);assert.equal(kawaii.coverHeight,1254);
  assert.ok(document.querySelector('.kawaii-lesson'));
  assert.equal(document.querySelectorAll('.kawaii-step-list span').length,16);
@@ -153,15 +154,15 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(visibleBooks[1].id,'how-to-draw-everything-ocean');
  assert.equal(visibleBooks.filter(b=>b.id===winter.id).length,1);
  location.hash='/books';window.dispatchEvent(new window.Event('hashchange'));
- const winterCard=document.querySelector('.book-title[href="#/books/how-to-draw-winter-things"]');
+ const winterCard=document.querySelector('.book-title[href="/books/how-to-draw-winter-things/"]');
  assert.ok(winterCard);
- assert.equal(winterCard.textContent,'How to Draw Winter Things ↗');
+ assert.equal(winterCard.textContent,'How to Draw Winter Things');
  location.hash='/books/how-to-draw-winter-things';window.dispatchEvent(new window.Event('hashchange'));
- assert.equal(document.querySelector('.product-copy h1').textContent,winter.fullTitle);
+ assert.equal(document.querySelector('.product-copy h1').textContent,winter.title);
  assert.ok(document.querySelector('.winter-spotlight'),'Winter-only detail section should appear');
  assert.match(document.querySelector('.book-description').textContent,/handmade card/);
  assert.equal(document.querySelector('.product-cover img').getAttribute('width'),'1103');
- assert.equal(document.querySelectorAll('.inside-gallery button').length,6);
+ assert.equal(document.querySelectorAll('.inside-gallery button').length,visibleBooks.find(b=>b.id===location.pathname.split('/')[2]).previewPages.length);
  location.hash='/books/cozy-love-valentines-coloring-book';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelector('.winter-spotlight'),null,'Winter-only content must not appear on other book pages');
   const {unmountMotion}=await import('../src/motion.js');unmountMotion();

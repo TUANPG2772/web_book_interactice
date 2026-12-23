@@ -1,3 +1,4 @@
+import {pageNames} from './data.js';
 // Original vector demo artwork. Each closed region is independently paintable.
 // Replace these with licensed, region-tagged SVG pages when real interiors arrive.
 import {advancedArtwork,ADVANCED_PAGES} from './advanced-art.js';
@@ -35,9 +36,9 @@ const shapes=regions.map((s,i)=>{
  const value=colors?.[s.id]??(colored&&i<=stage?s.color:'#ffffff'),p=paintMarkup(value,uid+'-paint-'+i,uid+'-tex',used);
  if(p.defs)paintDefs.push(p.defs);
  const tagAttrs=attrs(s.attrs);
- return `<${s.tag} ${tagAttrs} fill="${p.fill}" ${interactive?`data-region="${s.id}" tabindex="0" role="button" aria-label="Color ${s.id.replaceAll('-',' ')}"`:''}/>${p.overlay?`<${s.tag} ${tagAttrs} ${p.overlay}/>`:''}`;
+ return `<${s.tag} ${tagAttrs} fill="${p.fill}" ${interactive?`data-region="${s.id}" tabindex="${i===0?0:-1}" role="button" aria-label="Color ${s.id.replaceAll('-',' ')}"`:''}/>${p.overlay?`<${s.tag} ${tagAttrs} ${p.overlay}/>`:''}`;
 }).join('');
 const coloredShapes=compare!==null?`<g clip-path="url(#${uid}-compare)" pointer-events="none">${regions.map(s=>`<${s.tag} ${attrs(s.attrs)} fill="${s.color}"/>`).join('')}</g>`:'';
 const defs=paintDefs.join('')+[...used].map(m=>materialPattern(m,uid+'-tex-'+m)).join('');
-return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" class="art-svg" ${interactive?'aria-label="Interactive coloring page"':'role="img" aria-label="'+kind+' illustration"'}><defs><clipPath id="${uid}-compare"><rect x="0" y="0" width="${(compare??0)*4}" height="420"/></clipPath>${defs}</defs><g stroke="#302d33" stroke-width="${ADVANCED_PAGES[kind]?1.75:DETAILED_PAGES[kind]?2.4:3.5}" stroke-linecap="round" stroke-linejoin="round">${shapes}${coloredShapes}<g pointer-events="none">${details}</g></g></svg>`;
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" class="art-svg" ${interactive?'role="group" aria-label="Interactive coloring page"':'role="img" aria-label="'+(pageNames[kind]||kind)+' illustration"'}><defs><clipPath id="${uid}-compare"><rect x="0" y="0" width="${(compare??0)*4}" height="420"/></clipPath>${defs}</defs><g stroke="#302d33" stroke-width="${ADVANCED_PAGES[kind]?1.75:DETAILED_PAGES[kind]?2.4:3.5}" stroke-linecap="round" stroke-linejoin="round">${shapes}${coloredShapes}<g pointer-events="none">${details}</g></g></svg>`;
 }

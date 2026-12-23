@@ -1,0 +1,44 @@
+/* Phase 4: resilient layout, accessible focus and efficient image previews. */
+[hidden]{display:none!important}
+#main{scroll-margin-top:100px}
+#main:focus{outline:none}
+#main:focus-visible{outline:3px solid #7340d4;outline-offset:-3px}
+#collection{scroll-margin-top:100px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #703cb6;outline-offset:3px}
+svg [data-region]:focus-visible{outline:none;stroke:#5c1597;stroke-width:3;filter:drop-shadow(0 0 1px #fff)}
+#navigation a[aria-current="page"]{box-shadow:inset 0 0 0 2px #25221f}
+.art-thumbnail{display:block;width:100%;height:auto;object-fit:contain}
+.fan-card .art-thumbnail{height:100%;width:100%}
+.challenge-art .art-thumbnail{display:block;width:100%;height:auto;max-height:310px;background:#fff;border-radius:10px}
+.advanced-grid .challenge-art .art-thumbnail{max-height:420px;border:1px solid #d6cce1}
+#coloring-canvas{overscroll-behavior:contain}
+#preview .studio-tools button,#preview .paint-footer button,#preview .paint-presets button,.scene-actions button,.challenge-actions .button{min-height:44px}
+#preview .page-navigation button,#menu-toggle,.nav-actions .icon-button{min-width:44px;min-height:44px}
+#preview .paint-rgb input{min-height:40px}
+#search-dialog input{font-size:16px}
+body.modal-open .holiday-decor{visibility:hidden}
+@media (max-width:550px){
+ .challenge-art .art-thumbnail{max-height:335px}
+ .advanced-grid .challenge-art .art-thumbnail{max-height:370px}
+ .product-grid>*{min-width:0}
+ .product-copy h1{overflow-wrap:anywhere}
+ #preview .studio-tools,#preview .paint-presets{flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .header{gap:6px;padding:10px 8px}
+ .header>.brand{font-size:1.12rem;padding:8px}
+ .nav-actions{gap:0}
+ .header .nav-actions .button.small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+/* Higher contrast on the animated genre roll and primary scene action. */
+.genre-line>span+span{color:#241a42}
+.genre-footnote{color:#251637}
+.scene-panel #scene-save{background:#a1265c;color:#fff;border-color:#a1265c}
+@media(max-width:600px){
+ .holiday-decor{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:8px 20px 14px;background:#fff9e5}
+ .holiday-tree{position:static;width:66px;flex:none}
+ .holiday-snow-toggle{position:static;min-height:44px;flex:none}
+}

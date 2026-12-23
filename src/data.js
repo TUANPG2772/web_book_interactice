@@ -115,7 +115,7 @@ export const books=[
       "Screen-free afternoons, art time at home, and classroom activities"
     ],
     "closing": "Start with simple shapes, add details one step at a time, and enjoy making each drawing your own. Make a splash with every sketch!",
-    "coverImage": "https://d2ol7oe51mr4n9.cloudfront.net/user_39Hp6Jl8P6jkMv1lWCiobtwvdGE/8254237e-9e27-42a1-8f40-240a9cd9460f.png",
+    "coverImage": "./assets/covers/how-to-draw-everything-ocean.webp",
     "coverWidth": 1254,
     "coverHeight": 1254,
     "price": null,
