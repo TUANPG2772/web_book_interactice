@@ -273,6 +273,28 @@ export const books=[
       "flower",
       "butterfly"
     ],
+    "interiorPreviews": [
+      {
+        "src": "./assets/interiors/winter-santa-reading-letter.webp",
+        "alt": "Santa reading a letter step-by-step drawing lesson with practice area",
+        "caption": "Santa reading a letter"
+      },
+      {
+        "src": "./assets/interiors/winter-sleigh-reindeer.webp",
+        "alt": "Sleigh reindeer step-by-step drawing lesson with practice area",
+        "caption": "Sleigh reindeer"
+      },
+      {
+        "src": "./assets/interiors/winter-caroling-snowman.webp",
+        "alt": "Caroling snowman step-by-step drawing lesson with practice area",
+        "caption": "Caroling snowman"
+      },
+      {
+        "src": "./assets/interiors/winter-festive-squirrel.webp",
+        "alt": "Festive squirrel step-by-step drawing lesson with practice area",
+        "caption": "Festive squirrel"
+      }
+    ],
     "winterSpotlight": true
   },
   {
