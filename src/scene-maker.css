@@ -58,3 +58,6 @@
 @media(prefers-reduced-motion:reduce){#preview .paint-pop{animation:none}#preview #coloring-canvas [data-region]{transition:none}}
 
 #preview .studio-tools button:focus-visible,.scene-actions button:focus-visible,.scene-choices button:focus-visible{outline:3px solid #7943b1;outline-offset:2px}
+
+.scene-preview .scene-actions{margin:0}.scene-preview .scene-quick-upload{display:none}@media(max-width:850px){.scene-preview .scene-quick-upload{display:flex}.scene-preview .scene-quick-upload button{background:#432c70;color:white}}
+@media(min-width:851px){#scene-canvas{width:min(100%, 46vh)}}
