@@ -99,7 +99,7 @@ html:not(.motion-ready) .shelf-cta{opacity:1;transform:translate(-50%,0)}
 .shop-card{display:flex;flex-direction:column;min-width:0;background:#fffdf7;padding:clamp(10px,1.6vw,22px);border:1px solid #35245f24;border-radius:18px}
 .shop-card .cover-button{display:block;width:100%;aspect-ratio:1.05;overflow:hidden;border-radius:12px;background:#f0ebf3;display:grid;place-items:center}
 .shop-card .cover-button .image-cover{height:100%;width:100%;aspect-ratio:auto;box-shadow:none;background:transparent;display:grid;place-items:center}
-.shop-card .cover-button .image-cover img{width:100%;height:100%;object-fit:contain;max-height:100%}
+.shop-card .cover-button .image-cover img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block}
 .shop-card .cover-button:hover .book-cover{transform:scale(1.02);box-shadow:none}
 .shop-card .book-meta{margin-top:8px;gap:4px;min-height:44px}
 .shop-card .wish{min-width:44px;min-height:44px}
