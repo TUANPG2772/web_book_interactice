@@ -34,6 +34,7 @@ test('prerendered routes ship content, crawlable links, valid metadata and real 
  }
  for(const id of Object.keys({...ADVANCED_PAGES,...DETAILED_PAGES}))for(const mode of ['line','color'])assert.ok(existsSync('dist/assets/art/'+id+'-'+mode+'.svg'));
  const xml=readFileSync('dist/sitemap.xml','utf8');for(const r of sitemapRoutes)assert.ok(xml.includes(SITE_ORIGIN+routePath(r)));assert.doesNotMatch(xml,/wishlist|k-pop-chibi-coloring-book|#\//);
+ const maker=readFileSync('dist/scene-maker/how-to-draw-winter-things/index.html','utf8');assert.match(maker,/id="scene-maker"/);
  const notFound=readFileSync('dist/404.html','utf8');assert.match(notFound,/noindex, follow/);assert.match(notFound,/Page not found/);
 });
 
