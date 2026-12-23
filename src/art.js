@@ -1,5 +1,6 @@
 // Original vector demo artwork. Each closed region is independently paintable.
 // Replace these with licensed, region-tagged SVG pages when real interiors arrive.
+import {paintMarkup,materialPattern} from './paint-style.js';
 import {detailedArtwork,DETAILED_PAGES} from './detailed-art.js';
 const shape=(tag,attrs,id,color)=>({tag,attrs,id,color});
 const E=(cx,cy,rx,ry,id,color)=>shape('ellipse',{cx,cy,rx,ry},id,color);
@@ -27,9 +28,15 @@ default:return artwork('cat');}
 return {regions:[...stars,...regions],details};
 }
 export function svgArt(kind,{colored=false,interactive=false,colors={},uid='art',compare=null,stage=99}={}){
-const {regions,details}=artwork(kind);
+const {regions,details}=artwork(kind),used=new Set(),paintDefs=[];
 const attrs=o=>Object.entries(o).map(([k,v])=>`${k}="${v}"`).join(' ');
-const shapes=regions.map((s,i)=>{const fill=colors[s.id]||(colored&&i<=stage?s.color:'#ffffff');return `<${s.tag} ${attrs(s.attrs)} fill="${fill}" ${interactive?`data-region="${s.id}" tabindex="0" role="button" aria-label="Color ${s.id.replaceAll('-',' ')}"`:''}/>`;}).join('');
-const coloredShapes=compare!==null?`<g clip-path="url(#${uid}-compare)">${regions.map(s=>`<${s.tag} ${attrs(s.attrs)} fill="${s.color}"/>`).join('')}</g>`:'';
-return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" class="art-svg" ${interactive?'aria-label="Interactive coloring page"':'role="img" aria-label="'+kind+' illustration"'}><defs><clipPath id="${uid}-compare"><rect x="0" y="0" width="${(compare??0)*4}" height="420"/></clipPath></defs><g stroke="#302d33" stroke-width="${DETAILED_PAGES[kind]?2.4:3.5}" stroke-linecap="round" stroke-linejoin="round">${shapes}${coloredShapes}<g pointer-events="none">${details}</g></g></svg>`;
+const shapes=regions.map((s,i)=>{
+ const value=colors?.[s.id]??(colored&&i<=stage?s.color:'#ffffff'),p=paintMarkup(value,uid+'-paint-'+i,uid+'-tex',used);
+ if(p.defs)paintDefs.push(p.defs);
+ const tagAttrs=attrs(s.attrs);
+ return `<${s.tag} ${tagAttrs} fill="${p.fill}" ${interactive?`data-region="${s.id}" tabindex="0" role="button" aria-label="Color ${s.id.replaceAll('-',' ')}"`:''}/>${p.overlay?`<${s.tag} ${tagAttrs} ${p.overlay}/>`:''}`;
+}).join('');
+const coloredShapes=compare!==null?`<g clip-path="url(#${uid}-compare)" pointer-events="none">${regions.map(s=>`<${s.tag} ${attrs(s.attrs)} fill="${s.color}"/>`).join('')}</g>`:'';
+const defs=paintDefs.join('')+[...used].map(m=>materialPattern(m,uid+'-tex-'+m)).join('');
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" class="art-svg" ${interactive?'aria-label="Interactive coloring page"':'role="img" aria-label="'+kind+' illustration"'}><defs><clipPath id="${uid}-compare"><rect x="0" y="0" width="${(compare??0)*4}" height="420"/></clipPath>${defs}</defs><g stroke="#302d33" stroke-width="${DETAILED_PAGES[kind]?2.4:3.5}" stroke-linecap="round" stroke-linejoin="round">${shapes}${coloredShapes}<g pointer-events="none">${details}</g></g></svg>`;
 }

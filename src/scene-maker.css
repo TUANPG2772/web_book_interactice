@@ -87,3 +87,40 @@
 @media(max-width:550px){.challenge-grid{grid-template-columns:1fr}.challenge-art svg{max-height:335px}.drawing-picker label{width:100%}.drawing-picker{margin-top:8px}.challenge-gallery{margin:42px 0}.challenge-info{padding:15px}}
 
 .drawing-picker{margin:0 0 14px} @media(max-width:550px){.drawing-picker{margin-bottom:8px}}
+
+/* Color studio: compact by default, full RGB and effect controls on demand. */
+#preview #paint-custom[hidden],#preview #paint-gradient[hidden],#preview #paint-direction[hidden],#preview #paint-strength-wrap[hidden]{display:none!important}
+#preview .paint-custom{border:1px solid #cfc5db;border-radius:12px;background:#fffdf8;margin:0 0 14px;min-width:0}
+#preview .paint-custom summary{list-style:none;cursor:pointer;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px}
+#preview .paint-custom summary::-webkit-details-marker{display:none}
+#preview .paint-custom summary::after{content:"＋";font-size:18px;color:#62497d}
+#preview .paint-custom[open] summary::after{content:"−"}
+#preview .paint-summary-text{display:grid;gap:2px;flex:1;min-width:0}
+#preview .paint-summary-text strong{font-size:.87rem;color:#3d3152}
+#preview .paint-summary-text small{font-size:.68rem;color:#655d71;line-height:1.2}
+#preview .brush-swatch{display:block;width:65px;max-width:26%;flex:none}
+#preview .brush-swatch svg{width:100%;display:block;height:auto}
+#preview .paint-panel{padding:0 11px 12px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #e7e0ec;margin:0 2px}
+#preview .paint-hint{font-size:.72rem;color:#655d71;line-height:1.4;margin:10px 0 0}
+#preview .paint-fieldset{min-width:0;border:0;margin:0;padding:0}
+#preview .paint-fieldset legend{font-weight:700;font-size:.76rem;margin:0 0 5px}
+#preview .paint-select select{width:100%;max-width:100%;font:inherit;font-size:.8rem;border:1px solid #bdb3c7;padding:8px;background:white;color:var(--ink);border-radius:7px;min-height:42px}
+#preview .paint-color-row{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:.76rem;font-weight:700}
+#preview .paint-color-row input[type=color]{width:44px;height:44px;padding:3px;background:white;border:1px solid #bdb3c7;border-radius:7px;cursor:pointer}
+#preview .paint-color-row output{font-family:monospace;font-size:.74rem;font-weight:500;color:#655d71}
+#preview .paint-rgb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#preview .paint-rgb label{display:grid;gap:4px;font-size:.72rem;font-weight:700;color:#554962}
+#preview .paint-rgb input{width:100%;min-width:0;padding:8px 4px;min-height:42px;border:1px solid #bdb3c7;border-radius:7px;font:inherit;font-size:.84rem;text-align:center;background:white;color:var(--ink)}
+#preview #paint-gradient{display:grid;gap:9px;border-top:1px solid #ddd4e6;padding-top:10px}
+#preview .paint-gradient-tools{display:grid;gap:9px}
+#preview .paint-gradient-tools button,#preview #paint-basic{border:1px solid #bdb3c7;background:white;border-radius:7px;min-height:42px;padding:8px;font-size:.76rem;font-weight:600;color:#49365e}
+#preview #paint-direction label,#preview .paint-strength label{display:flex;justify-content:space-between;gap:6px;font-size:.72rem;font-weight:700}
+#preview #paint-angle,#preview #paint-strength{width:100%;accent-color:#79549f;min-height:30px}
+#preview .paint-custom :is(button,summary,input,select):focus-visible{outline:3px solid #79549f;outline-offset:2px}
+@media(max-width:800px){#preview .paint-custom{order:1;width:100%;margin:0}#preview .paint-panel{padding:0 12px 12px;gap:8px}#preview .paint-rgb input,#preview .paint-select select,#preview .paint-gradient-tools button,#preview #paint-basic{min-height:44px}#preview .paint-color-row{justify-content:start}#preview .paint-color-row output{margin-left:auto}#preview .brush-swatch{width:83px;max-width:26%}#preview .paint-custom summary{min-height:52px}}
+
+#preview .paint-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#preview .paint-presets button{font:inherit;font-size:.68rem;font-weight:700;min-height:44px;border:1px solid #bdb3c7;border-radius:7px;overflow:hidden;background:#fff;padding:0 0 4px}
+#preview .paint-presets button::before{content:"";display:block;height:20px;background:var(--gradient);margin-bottom:4px}
+#preview .paint-footer{display:grid;grid-template-columns:1fr 72px;gap:6px}
+#preview #paint-done{min-height:44px;border:1px solid #62497d;border-radius:7px;font-weight:700;background:#62497d;color:white;font-size:.78rem}
