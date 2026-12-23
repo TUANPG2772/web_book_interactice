@@ -161,13 +161,13 @@ html:not(.motion-ready) .shelf-cta{opacity:1;transform:translate(-50%,0)}
 @media(max-width:360px){.book-grid:has(.shop-card){grid-template-columns:1fr}.hero-motion .hero-ctas .button{padding:0}.hero-motion .hero-ctas{align-items:flex-start;flex-direction:column}}
 @media(max-width:800px) and (prefers-reduced-motion:reduce){.unbox-scroll{height:auto;min-height:0}}
 
-/* Compact homepage showcase: reveal the actions instead of lengthening each card. */
+/* Compact homepage showcase: expand downward on hover/focus, never overlap book information. */
 .shelf-shop-actions .shelf-demo{opacity:1}
 @media(hover:hover) and (pointer:fine){
- .shelf-body{padding-bottom:16px}
+ .shelf-body{height:auto;padding-bottom:16px}
  .shelf-body>p{min-height:0}
- .shelf-shop-actions{position:absolute;left:10px;right:10px;bottom:10px;margin:0;padding:8px;background:#fffdf7;border-radius:13px;box-shadow:0 8px 24px #20193455;z-index:4;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .25s}
- .shelf-body:hover .shelf-shop-actions,.shelf-body:focus-within .shelf-shop-actions{opacity:1;transform:translateY(0);pointer-events:auto}
+ .shelf-shop-actions{position:static;left:auto;right:auto;bottom:auto;flex-shrink:0;max-height:0;min-height:0;overflow:hidden;margin:0;padding:0 8px;background:#fffdf7;border-radius:13px;opacity:0;transform:none;pointer-events:none;transition:max-height .3s ease,padding .3s ease,margin-top .3s ease,opacity .2s ease}
+ .shelf-body:hover .shelf-shop-actions,.shelf-body:focus-within .shelf-shop-actions{max-height:155px;margin-top:12px;padding:8px;opacity:1;pointer-events:auto}
  .shelf-shop-actions .shelf-buy{background:#35245f;color:#fff}
  .shelf-shop-actions .shelf-unavailable{color:#514b5c}
 }
