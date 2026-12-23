@@ -107,7 +107,7 @@ html:not(.motion-ready) .shelf-cta{opacity:1;transform:translate(-50%,0)}
 .shop-card-facts{color:#514b5c;margin-bottom:12px}
 .shop-card-facts p{margin:3px 0;line-height:1.4;overflow-wrap:anywhere}
 .shop-card-actions,.shelf-shop-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto}
-.shop-view,.shop-demo,.shop-buy,.shelf-view,.shelf-demo,.shelf-buy{min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px;border-radius:8px;font-weight:700;font-size:.86rem;line-height:1.25}
+.shop-view,.shop-demo,.shop-buy,.shelf-view,.shelf-shop-actions .shelf-demo,.shelf-buy{min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px;border-radius:8px;font-weight:700;font-size:.86rem;line-height:1.25}
 .shop-view,.shop-demo{border:1px solid #35245f;color:#35245f;background:#fff}
 .shop-buy,.shelf-buy{grid-column:1/-1;background:#35245f;color:#fff}
 .shop-unavailable,.shelf-unavailable{grid-column:1/-1;font-size:.8rem;text-align:center;padding:9px 5px;overflow-wrap:anywhere}
@@ -115,7 +115,7 @@ html:not(.motion-ready) .shelf-cta{opacity:1;transform:translate(-50%,0)}
 .shelf-body{display:flex;flex-direction:column;padding:12px;border-radius:24px}
 .shelf-body>p{min-height:5.5em}
 .shelf-shop-actions{padding-top:12px}
-.shelf-view,.shelf-demo{background:#fffaf0;color:#35245f;border:1px solid #35245f}
+.shelf-view,.shelf-shop-actions .shelf-demo{background:#fffaf0;color:#35245f;border:1px solid #35245f}
 .shelf-buy{background:#fff5cf;color:#35245f;border:1px solid #35245f}
 .shelf-card:nth-child(4n+2) .shelf-body{color:#202920}
 .product-grid{grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,90px);align-items:start;margin-top:28px}
@@ -160,3 +160,19 @@ html:not(.motion-ready) .shelf-cta{opacity:1;transform:translate(-50%,0)}
 }
 @media(max-width:360px){.book-grid:has(.shop-card){grid-template-columns:1fr}.hero-motion .hero-ctas .button{padding:0}.hero-motion .hero-ctas{align-items:flex-start;flex-direction:column}}
 @media(max-width:800px) and (prefers-reduced-motion:reduce){.unbox-scroll{height:auto;min-height:0}}
+
+/* Compact homepage showcase: reveal the actions instead of lengthening each card. */
+.shelf-shop-actions .shelf-demo{opacity:1}
+@media(hover:hover) and (pointer:fine){
+ .shelf-body{padding-bottom:16px}
+ .shelf-body>p{min-height:0}
+ .shelf-shop-actions{position:absolute;left:10px;right:10px;bottom:10px;margin:0;padding:8px;background:#fffdf7;border-radius:13px;box-shadow:0 8px 24px #20193455;z-index:4;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .25s}
+ .shelf-body:hover .shelf-shop-actions,.shelf-body:focus-within .shelf-shop-actions{opacity:1;transform:translateY(0);pointer-events:auto}
+ .shelf-shop-actions .shelf-buy{background:#35245f;color:#fff}
+ .shelf-shop-actions .shelf-unavailable{color:#514b5c}
+}
+@media(hover:none),(pointer:coarse){
+ .shelf-shop-actions{position:static;opacity:1;transform:none;pointer-events:auto}
+ .shelf-shop-actions>a,.shelf-shop-actions>button{min-height:44px;padding:6px;font-size:.78rem}
+ .shelf-body>p{min-height:0}
+}
