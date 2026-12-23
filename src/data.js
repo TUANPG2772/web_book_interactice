@@ -635,6 +635,12 @@ const advancedPerBook={
  'cozy-love-valentines-coloring-book':['lotus-mandala','art-nouveau-butterfly']
 };
 for(const b of books)if(advancedPerBook[b.id])b.previewPages.push(...advancedPerBook[b.id]);
+// Only curated detailed/advanced designs are offered for coloring. Retain the
+// previous storage slots so existing artwork never receives another page's paint.
+for(const b of books){
+  b.previewStorageSlots=Object.fromEntries(b.previewPages.map((id,i)=>[id,i]));
+  if(!b.hidden)b.previewPages=b.previewPages.filter(id=>DETAILED_PAGES[id]||ADVANCED_PAGES[id]);
+}
 // Keep unpublished titles in the catalog for later reactivation.
 export const visibleBooks=books.filter(book=>!book.hidden);
 export const pageNames={
