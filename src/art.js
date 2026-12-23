@@ -1,5 +1,6 @@
 // Original vector demo artwork. Each closed region is independently paintable.
 // Replace these with licensed, region-tagged SVG pages when real interiors arrive.
+import {detailedArtwork,DETAILED_PAGES} from './detailed-art.js';
 const shape=(tag,attrs,id,color)=>({tag,attrs,id,color});
 const E=(cx,cy,rx,ry,id,color)=>shape('ellipse',{cx,cy,rx,ry},id,color);
 const P=(d,id,color)=>shape('path',{d},id,color);
@@ -7,6 +8,7 @@ const R=(x,y,width,height,rx,id,color)=>shape('rect',{x,y,width,height,rx},id,co
 const faces=(x=200,y=210)=>`<g fill="#302d33" stroke="none"><ellipse cx="${x-28}" cy="${y}" rx="5" ry="7"/><ellipse cx="${x+28}" cy="${y}" rx="5" ry="7"/></g><path d="M${x-8} ${y+18} Q${x} ${y+29} ${x+8} ${y+18}" fill="none"/><g fill="#edb0bc" stroke="none"><ellipse cx="${x-45}" cy="${y+17}" rx="12" ry="6"/><ellipse cx="${x+45}" cy="${y+17}" rx="12" ry="6"/></g>`;
 const stars=[P('M62 55 L68 73 L86 79 L68 85 L62 103 L56 85 L38 79 L56 73 Z','star-left','#ffd65a'),P('M330 103 L335 117 L349 122 L335 127 L330 141 L325 127 L311 122 L325 117 Z','star-right','#ffd65a')];
 export function artwork(kind){
+const scene=detailedArtwork(kind);if(scene)return scene;
 let regions=[],details='';
 switch(kind){
 case 'cat':regions=[P('M274 304 Q357 331 319 263 Q306 247 298 265 Q326 311 274 280Z','tail','#f99b63'),E(200,293,74,69,'body','#f99b63'),P('M119 186 L117 112 Q119 98 132 109 L170 140 Q199 131 230 140 L269 108 Q282 101 282 117 L281 186 Q308 259 201 263 Q96 263 119 186Z','head','#ffd65a'),P('M127 157 L129 126 L155 147Z','ear-left','#f3a8c7'),P('M246 146 L270 125 L270 158Z','ear-right','#f3a8c7'),E(200,300,42,39,'belly','#fff1c5'),E(156,342,30,17,'paw-left','#f99b63'),E(244,342,30,17,'paw-right','#f99b63'),P('M166 269 L195 279 L178 301Z','bow-left','#a5cba6'),P('M234 269 L205 279 L223 301Z','bow-right','#a5cba6'),E(200,282,10,10,'bow-center','#91cde5')];details=faces()+ '<path d="M136 215 L104 209 M136 228 L108 233 M264 215 L296 209 M264 228 L292 233" fill="none"/>';break;
@@ -29,5 +31,5 @@ const {regions,details}=artwork(kind);
 const attrs=o=>Object.entries(o).map(([k,v])=>`${k}="${v}"`).join(' ');
 const shapes=regions.map((s,i)=>{const fill=colors[s.id]||(colored&&i<=stage?s.color:'#ffffff');return `<${s.tag} ${attrs(s.attrs)} fill="${fill}" ${interactive?`data-region="${s.id}" tabindex="0" role="button" aria-label="Color ${s.id.replaceAll('-',' ')}"`:''}/>`;}).join('');
 const coloredShapes=compare!==null?`<g clip-path="url(#${uid}-compare)">${regions.map(s=>`<${s.tag} ${attrs(s.attrs)} fill="${s.color}"/>`).join('')}</g>`:'';
-return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" class="art-svg" ${interactive?'aria-label="Interactive coloring page"':'role="img" aria-label="'+kind+' illustration"'}><defs><clipPath id="${uid}-compare"><rect x="0" y="0" width="${(compare??0)*4}" height="420"/></clipPath></defs><g stroke="#302d33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${shapes}${coloredShapes}<g pointer-events="none">${details}</g></g></svg>`;
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" class="art-svg" ${interactive?'aria-label="Interactive coloring page"':'role="img" aria-label="'+kind+' illustration"'}><defs><clipPath id="${uid}-compare"><rect x="0" y="0" width="${(compare??0)*4}" height="420"/></clipPath></defs><g stroke="#302d33" stroke-width="${DETAILED_PAGES[kind]?2.4:3.5}" stroke-linecap="round" stroke-linejoin="round">${shapes}${coloredShapes}<g pointer-events="none">${details}</g></g></svg>`;
 }

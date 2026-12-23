@@ -1,3 +1,4 @@
+import {DETAILED_PAGES} from './detailed-art.js';
 export const palette=[
   [
     "Sunshine",
@@ -609,6 +610,19 @@ export const books=[
     "coverHeight": 1200
   }
 ];
+// Detailed pages append to preserve saved artwork keys and existing easy pages.
+const challengePages={
+ 'how-to-draw-vehicles':['space-adventure','winter-village'],
+ 'how-to-draw-everything-ocean':['ocean-reef','enchanted-garden'],
+ 'k-pop-warrior-coloring-book':['fashion-studio','enchanted-garden'],
+ 'how-to-draw-everything-chibi':['enchanted-garden','kawaii-bakery'],
+ 'how-to-draw-winter-things':['winter-village','kawaii-bakery'],
+ 'how-to-draw-fashion':['fashion-studio','enchanted-garden'],
+ 'how-to-draw-kawaii':['kawaii-bakery','enchanted-garden'],
+ 'cozy-love-valentines-coloring-book':['enchanted-garden','kawaii-bakery'],
+ 'cool-car-wheels-coloring-book':['space-adventure','winter-village']
+};
+for(const b of books)if(challengePages[b.id])b.previewPages.push(...challengePages[b.id]);
 // Keep unpublished titles in the catalog for later reactivation.
 export const visibleBooks=books.filter(book=>!book.hidden);
 export const pageNames={
@@ -625,3 +639,5 @@ export const pageNames={
   "rocket": "A little closer to the stars",
   "boat": "Sail into a daydream"
 };
+
+Object.assign(pageNames,Object.fromEntries(Object.entries(DETAILED_PAGES).map(([id,meta])=>[id,meta.title])));

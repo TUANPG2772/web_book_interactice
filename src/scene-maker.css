@@ -61,3 +61,29 @@
 
 .scene-preview .scene-actions{margin:0}.scene-preview .scene-quick-upload{display:none}@media(max-width:850px){.scene-preview .scene-quick-upload{display:flex}.scene-preview .scene-quick-upload button{background:#432c70;color:white}}
 @media(min-width:851px){#scene-canvas{width:min(100%, 46vh)}}
+
+/* Detailed coloring library, independently fillable vector artwork. */
+.challenge-gallery{margin:60px 0}
+.challenge-gallery .section-heading{margin-bottom:25px}
+.challenge-gallery h2{font-size:clamp(2.1rem,4.5vw,4rem);line-height:1.05}
+.challenge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.challenge-grid article{background:#fffefa;border:1px solid #d8cfe1;border-radius:19px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.challenge-art{display:block;width:100%;padding:14px;background:#f1eaf5;min-width:0}
+.challenge-art svg{display:block;width:100%;height:auto;max-height:310px;background:white;border-radius:10px}
+.challenge-info{padding:18px;display:flex;flex-direction:column;flex:1;gap:9px}
+.challenge-level{font-weight:700;font-size:.76rem;color:#694d88}
+.challenge-info h3{margin:0;font-size:1.35rem;letter-spacing:-.03em}
+.challenge-info p{margin:0 0 7px;font-size:.9rem;line-height:1.45}
+.challenge-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.challenge-actions .button{font-size:.78rem;padding:10px 12px;min-height:44px;margin:0}
+.challenge-art:focus-visible,.drawing-picker button:focus-visible,.drawing-picker select:focus-visible{outline:3px solid #7943b1;outline-offset:-3px}
+.drawing-picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:15px 0 0;font-size:.83rem}
+.drawing-picker label{font-weight:600}
+.drawing-picker select{min-width:0;max-width:100%;flex:1;font:inherit;padding:10px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;min-height:44px;color:var(--ink)}
+.drawing-picker button{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 12px;font-size:.78rem;background:white}
+#preview #coloring-canvas.detail-zoom{overflow:auto;max-height:62svh;overscroll-behavior:contain;touch-action:pan-x pan-y}
+#preview #coloring-canvas.detail-zoom svg{width:720px;max-width:none;height:756px;max-height:none;touch-action:pan-x pan-y}
+@media(max-width:900px){.challenge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.challenge-grid{grid-template-columns:1fr}.challenge-art svg{max-height:335px}.drawing-picker label{width:100%}.drawing-picker{margin-top:8px}.challenge-gallery{margin:42px 0}.challenge-info{padding:15px}}
+
+.drawing-picker{margin:0 0 14px} @media(max-width:550px){.drawing-picker{margin-bottom:8px}}
