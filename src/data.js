@@ -1,3 +1,4 @@
+import {ADVANCED_PAGES} from './advanced-art.js';
 import {DETAILED_PAGES} from './detailed-art.js';
 export const palette=[
   [
@@ -623,6 +624,17 @@ const challengePages={
  'cool-car-wheels-coloring-book':['space-adventure','winter-village']
 };
 for(const b of books)if(challengePages[b.id])b.previewPages.push(...challengePages[b.id]);
+// Append advanced pages after existing demo slots so saved coloring remains intact.
+const advancedPerBook={
+ 'how-to-draw-everything-ocean':['koi-lotus-pond'],
+ 'k-pop-warrior-coloring-book':['moonlit-owl','art-nouveau-butterfly'],
+ 'how-to-draw-everything-chibi':['moonlit-owl','lotus-mandala'],
+ 'how-to-draw-winter-things':['moonlit-owl'],
+ 'how-to-draw-fashion':['art-nouveau-butterfly','lotus-mandala'],
+ 'how-to-draw-kawaii':['lotus-mandala','art-nouveau-butterfly'],
+ 'cozy-love-valentines-coloring-book':['lotus-mandala','art-nouveau-butterfly']
+};
+for(const b of books)if(advancedPerBook[b.id])b.previewPages.push(...advancedPerBook[b.id]);
 // Keep unpublished titles in the catalog for later reactivation.
 export const visibleBooks=books.filter(book=>!book.hidden);
 export const pageNames={
@@ -640,4 +652,4 @@ export const pageNames={
   "boat": "Sail into a daydream"
 };
 
-Object.assign(pageNames,Object.fromEntries(Object.entries(DETAILED_PAGES).map(([id,meta])=>[id,meta.title])));
+Object.assign(pageNames,Object.fromEntries(Object.entries({...DETAILED_PAGES,...ADVANCED_PAGES}).map(([id,meta])=>[id,meta.title])));
