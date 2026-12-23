@@ -1,4 +1,5 @@
 // Local-only Winter Scene Maker. User images are never sent to the server.
+import {downloadPNG, printImage} from './creative-export.js';
 export const MAKER_BOOK='how-to-draw-winter-things';
 export const MAKER_SCENES=[
 {id:'village',name:'Snowy Village'},
@@ -12,7 +13,7 @@ export function makerSection(b){
 }
 export function makerPage(b){
  if(!b||b.id!==MAKER_BOOK)return '';
- return '<section class="scene-maker section"><a class="text-link" href="#/books/'+MAKER_BOOK+'">← Back to the book</a><h1>Winter Wonderland Maker</h1><p class="scene-intro">Scan your drawing • Add to a themed background • Print &amp; color</p><p class="scene-privacy">Your drawings stay on your device. No account, upload or server storage.</p><div class="scene-layout"><aside class="scene-controls"><div class="scene-panel"><h2>1. Scan your drawing</h2><label class="scene-upload">Scan your drawing<input id="scene-camera" type="file" accept="image/png,image/jpeg,image/webp" capture="environment"></label><label class="scene-upload scene-upload-light">Upload from device<input id="scene-file" type="file" accept="image/png,image/jpeg,image/webp"></label><p>Use clear dark outlines on plain white paper (PNG, JPG or WebP; maximum 12 MB).</p></div><div class="scene-panel"><h2>2. Remove white background</h2><label for="scene-threshold">Paper cleanup <output id="scene-value">235</output></label><input id="scene-threshold" type="range" min="170" max="252" value="235"><label><input type="checkbox" id="scene-crisp" checked> Enhance dark outlines</label><div class="scene-actions"><button id="scene-apply" type="button">Apply cleanup</button><button id="scene-undo" type="button">Undo</button></div><p>Check the result. White areas inside your drawing may also become transparent.</p></div><div class="scene-panel"><h2>3. Choose a winter scene</h2><div class="scene-choices">'+MAKER_SCENES.map(function(s,i){return '<button type="button" data-scene="'+s.id+'" aria-pressed="'+String(i===0)+'">'+s.name+'</button>';}).join('')+'</div><label><input id="scene-bw" type="checkbox"> Black &amp; white coloring page</label><div class="scene-actions"><button type="button" id="scene-less" disabled>Smaller</button><button type="button" id="scene-more" disabled>Larger</button><button type="button" id="scene-turn" disabled>Rotate</button><button type="button" id="scene-copy" disabled>Duplicate</button><button type="button" id="scene-remove" disabled>Remove</button></div><p>Select and drag a drawing to position it. Add more drawings using the upload controls.</p></div><div class="scene-panel"><h2>4. Print &amp; color</h2><div class="scene-actions"><button type="button" id="scene-save">Download PNG</button><button type="button" id="scene-print">Print / Save PDF</button><button type="button" id="scene-reset">Reset</button></div><p>Print A4 portrait. For PDF use “Save as PDF” in the browser print dialog.</p><p id="scene-status" aria-live="polite" role="status"></p></div></aside><div class="scene-preview"><strong>Live scene preview</strong><span id="scene-count">0 drawings</span><canvas id="scene-canvas" width="1240" height="1754" aria-label="Winter scene editor; drag your drawings to move them"></canvas><small>Original winter-themed background illustrations; not pages from the book.</small></div></div></section>';
+ return '<section class="scene-maker section"><a class="text-link" href="#/books/'+MAKER_BOOK+'">← Back to the book</a><h1>Winter Wonderland Maker</h1><p class="scene-intro">Scan your drawing • Add to a themed background • Print &amp; color</p><p class="scene-privacy">Your drawings stay on your device. No account, upload or server storage.</p><div class="scene-layout"><aside class="scene-controls"><div class="scene-panel"><h2>1. Scan your drawing</h2><label class="scene-upload">Scan your drawing<input id="scene-camera" type="file" accept="image/png,image/jpeg,image/webp" capture="environment"></label><label class="scene-upload scene-upload-light">Upload from device<input id="scene-file" type="file" accept="image/png,image/jpeg,image/webp"></label><p>Use clear dark outlines on plain white paper (PNG, JPG or WebP; maximum 12 MB).</p></div><div class="scene-panel"><h2>2. Remove white background</h2><label for="scene-threshold">Paper cleanup <output id="scene-value">235</output></label><input id="scene-threshold" type="range" min="170" max="252" value="235"><label><input type="checkbox" id="scene-crisp" checked> Enhance dark outlines</label><div class="scene-actions"><button id="scene-apply" type="button">Apply cleanup</button></div><p>Check the result. White areas inside your drawing may also become transparent.</p></div><div class="scene-panel"><h2>3. Choose a winter scene</h2><div class="scene-choices">'+MAKER_SCENES.map(function(s,i){return '<button type="button" data-scene="'+s.id+'" aria-pressed="'+String(i===0)+'">'+s.name+'</button>';}).join('')+'</div><label><input id="scene-bw" type="checkbox"> Black &amp; white coloring page</label><div class="scene-actions"><button type="button" id="scene-less" disabled>Smaller</button><button type="button" id="scene-more" disabled>Larger</button><button type="button" id="scene-turn" disabled>Rotate</button><button type="button" id="scene-copy" disabled>Duplicate</button><button type="button" id="scene-remove" disabled>Remove</button></div><p>Select and drag a drawing to position it. Add more drawings using the upload controls.</p></div><div class="scene-panel"><h2>4. Print &amp; color</h2><div class="scene-actions"><button type="button" id="scene-save">Download PNG</button><button type="button" id="scene-print">Print / Save PDF</button><button type="button" id="scene-reset">Clear drawings</button></div><label for="scene-paper">Paper size</label><select id="scene-paper"><option value="A4">A4</option><option value="Letter">US Letter</option></select><p>For PDF, select “Save as PDF” in the print dialog. Your artwork fits the page without stretching.</p></div></aside><div class="scene-preview"><strong>Live scene preview</strong><span id="scene-count">0 drawings</span><div class="scene-actions scene-history"><button id="scene-undo" type="button" disabled>↶ Undo</button><button id="scene-redo" type="button" disabled>↷ Redo</button></div><label for="scene-selection">Selected drawing</label><select id="scene-selection"><option value="-1">None</option></select><p id="scene-status" aria-live="polite" role="status"></p><canvas id="scene-canvas" width="1240" height="1754" tabindex="0" aria-label="Winter scene editor. Drag drawings or use arrow keys to move the selected drawing." aria-describedby="scene-keyboard"></canvas><small id="scene-keyboard">Drag a drawing to move it, or select it above and use the arrow keys. Shift + arrow moves farther.</small><small>Original winter-themed background illustrations; not pages from the book.</small></div></div></section>';
 }
 function tree(x,y,k,bw){
  const fill=bw?'#fff':'#4ead88';
@@ -46,92 +47,134 @@ export function cleanPaperPixels(data,limit=235,crisp=true){
 }
 export function mountMaker(root,view=window){
  const canvas=root.querySelector('#scene-canvas');if(!canvas)return ()=>{};
- const ctx=canvas.getContext('2d');const pick=id=>root.querySelector('#'+id);
- const state={scene:'village',bw:false,items:[],selected:-1,source:null,drag:null,threshold:235,crisp:true,background:null,pending:null,active:true};
- const message=s=>{pick('scene-status').textContent=s;};
+ const ctx=canvas.getContext('2d'), doc=root.ownerDocument, pick=id=>root.querySelector('#'+id);
+ const state={scene:'village',bw:false,items:[],selected:-1,drag:null,background:null,pending:null,active:true,busy:false,seq:0};
+ const past=[],future=[],MAX_HISTORY=18,MAX_ITEMS=16;
+ const message=s=>{if(state.active)pick('scene-status').textContent=s;};
+ const snapshot=()=>({scene:state.scene,bw:state.bw,selected:state.selected,items:state.items.map(a=>({...a}))});
+ function remember(before=snapshot()){past.push(before);if(past.length>MAX_HISTORY)past.shift();future.length=0;}
+ function current(){return state.items[state.selected];}
  function redraw(withOutline=true){
   if(!state.active)return;
   ctx.fillStyle='#fff';ctx.fillRect(0,0,CW,CH);
-  if(state.background)ctx.drawImage(state.background,0,0,CW,CH);
-  state.items.forEach(function(item,i){ctx.save();ctx.translate(item.x,item.y);ctx.rotate(item.a);if(state.bw)ctx.filter='grayscale(1) contrast(1.5)';ctx.drawImage(item.image,-item.w/2,-item.h/2,item.w,item.h);ctx.filter='none';if(withOutline&&i===state.selected){ctx.strokeStyle='#d2378e';ctx.lineWidth=6;ctx.setLineDash([12,8]);ctx.strokeRect(-item.w/2,-item.h/2,item.w,item.h);}ctx.restore();});
+  if(state.background){if(state.bw)ctx.filter='grayscale(1) contrast(1.5)';ctx.drawImage(state.background,0,0,CW,CH);ctx.filter='none';}
+  state.items.forEach((item,i)=>{ctx.save();ctx.translate(item.x,item.y);ctx.rotate(item.a);if(state.bw)ctx.filter='grayscale(1) contrast(1.5)';ctx.drawImage(item.image,-item.w/2,-item.h/2,item.w,item.h);ctx.filter='none';if(withOutline&&i===state.selected){ctx.strokeStyle='#d2378e';ctx.lineWidth=6;ctx.setLineDash([12,8]);ctx.strokeRect(-item.w/2,-item.h/2,item.w,item.h);}ctx.restore();});
  }
  function loadScene(){
-  const img=new view.Image();state.pending=img;
-  img.onload=()=>{if(!state.active||state.pending!==img)return;state.background=img;redraw();};
-  img.onerror=()=>message('Scene could not be loaded.');
+  const img=new view.Image();state.pending=img;state.background=null;buttons();redraw();
+  img.onload=()=>{if(!state.active||state.pending!==img)return;state.background=img;state.pending=null;buttons();redraw();};
+  img.onerror=()=>{if(state.pending!==img)return;state.pending=null;buttons();message('Scene could not be loaded. Choose another background.');};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(winterSceneSvg(state.scene,state.bw));
  }
- function buttons(){
-  ['scene-less','scene-more','scene-turn','scene-copy','scene-remove'].forEach(id=>pick(id).disabled=state.selected<0);
-  pick('scene-count').textContent=state.items.length+' drawing'+(state.items.length===1?'':'s');
- }
- function current(){return state.items[state.selected];}
- async function apply(add){
-  if(!state.source){message('Please scan or upload a drawing first.');return;}
-  const src=state.source,copy=new ImageData(new Uint8ClampedArray(src.data),src.width,src.height);
-  cleanPaperPixels(copy,state.threshold,state.crisp);
-  const work=root.ownerDocument.createElement('canvas');work.width=copy.width;work.height=copy.height;
-  work.getContext('2d').putImageData(copy,0,0);
-  const img=new view.Image();
-  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=work.toDataURL('image/png');});
+ function buttons(syncCleanup=true){
   if(!state.active)return;
-  if(add||state.selected<0){const w=Math.min(500,Math.max(160,src.width*.65));state.items.push({image:img,x:CW/2,y:CH*.68,w,h:w*src.height/src.width,a:0});state.selected=state.items.length-1;}
-  else current().image=img;
-  buttons();redraw();message('Drawing ready! Drag it into place.');
+  const a=current(),busy=state.busy,selected=!!a;
+  ['scene-less','scene-more','scene-turn','scene-remove','scene-apply','scene-threshold','scene-crisp'].forEach(id=>pick(id).disabled=busy||!selected);
+  pick('scene-copy').disabled=busy||!selected||state.items.length>=MAX_ITEMS;
+  pick('scene-undo').disabled=busy||!past.length;pick('scene-redo').disabled=busy||!future.length;
+  pick('scene-reset').disabled=busy||!state.items.length;
+  pick('scene-save').disabled=pick('scene-print').disabled=busy||!state.background;
+  pick('scene-file').disabled=pick('scene-camera').disabled=busy||state.items.length>=MAX_ITEMS;
+  pick('scene-selection').disabled=busy||!state.items.length;
+  pick('scene-bw').checked=state.bw;pick('scene-bw').disabled=busy;
+  root.querySelectorAll('[data-scene]').forEach(x=>{x.disabled=busy;x.setAttribute('aria-pressed',String(x.dataset.scene===state.scene));});
+  pick('scene-count').textContent=state.items.length+' drawing'+(state.items.length===1?'':'s');
+  const select=pick('scene-selection');
+  if(select.options.length!==state.items.length+1||Array.from(select.options).slice(1).some((o,i)=>o.textContent!==state.items[i].name)){
+   select.replaceChildren(new view.Option('None','-1'),...state.items.map((x,i)=>new view.Option(x.name,String(i))));
+  }
+  select.value=String(state.selected);
+  if(syncCleanup){pick('scene-threshold').value=a?.threshold??235;pick('scene-value').textContent=pick('scene-threshold').value;pick('scene-crisp').checked=a?.crisp??true;}
  }
- async function upload(file){
-  if(!file)return;
-  if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>12*1024*1024){message('Use PNG, JPG or WebP under 12 MB.');return;}
+ function restore(s){
+  const reload=state.scene!==s.scene||state.bw!==s.bw||!state.background;
+  Object.assign(state,s,{items:s.items.map(a=>({...a})),drag:null});
+  buttons();if(reload)loadScene();else redraw();
+ }
+ function undo(){if(state.busy||!past.length)return;future.push(snapshot());restore(past.pop());message('Last change undone.');}
+ function redo(){if(state.busy||!future.length)return;past.push(snapshot());restore(future.pop());message('Change restored.');}
+ function edit(fn,label){if(state.busy)return;remember();fn();buttons();redraw();if(label)message(label);}
+ async function cleaned(src,threshold,crisp){
+  const copy=new view.ImageData(new Uint8ClampedArray(src.data),src.width,src.height);
+  cleanPaperPixels(copy,threshold,crisp);
+  const work=doc.createElement('canvas');work.width=copy.width;work.height=copy.height;
+  work.getContext('2d').putImageData(copy,0,0);
+  // Canvas itself is an immutable image source; avoid a second encode/decode.
+  return work;
+ }
+ async function apply(){
+  const a=current();if(!a||state.busy)return;
+  const threshold=+pick('scene-threshold').value,crisp=pick('scene-crisp').checked;
+  if(threshold===a.threshold&&crisp===a.crisp){message('Cleanup is already applied. Adjust the slider first.');return;}
+  state.busy=true;buttons(false);
+  try{const image=await cleaned(a.source,threshold,crisp);if(!state.active)return;remember();Object.assign(a,{image,threshold,crisp});redraw();message('Cleanup applied to '+a.name+'.');}
+  catch{message('Cleanup failed. Try again.');}
+  finally{state.busy=false;buttons();}
+ }
+ async function decode(file){
+  let bmp,url;
   try{
-   let bmp,objectURL;
-   if(typeof view.createImageBitmap==='function')bmp=await view.createImageBitmap(file);
-   else{objectURL=view.URL.createObjectURL(file);bmp=new view.Image();await new Promise((yes,no)=>{bmp.onload=yes;bmp.onerror=no;bmp.src=objectURL;});}
+   if(typeof view.createImageBitmap==='function'){try{bmp=await view.createImageBitmap(file);}catch{}}
+   if(!bmp){url=view.URL.createObjectURL(file);bmp=new view.Image();await new Promise((yes,no)=>{bmp.onload=yes;bmp.onerror=no;bmp.src=url;});}
    const width=bmp.width||bmp.naturalWidth,height=bmp.height||bmp.naturalHeight;
    if(!width||!height)throw Error('Empty image');
-   const ratio=Math.min(1,1600/Math.max(width,height));
-   const work=root.ownerDocument.createElement('canvas');work.width=Math.max(1,Math.round(width*ratio));work.height=Math.max(1,Math.round(height*ratio));
-   const context=work.getContext('2d',{willReadFrequently:true});context.drawImage(bmp,0,0,work.width,work.height);bmp.close?.();if(objectURL)view.URL.revokeObjectURL(objectURL);
-   state.source=context.getImageData(0,0,work.width,work.height);
-   await apply(true);
-  }catch{message('Could not open this image. Try another file.');}
+   const ratio=Math.min(1,1000/Math.max(width,height)),work=doc.createElement('canvas');
+   work.width=Math.max(1,Math.round(width*ratio));work.height=Math.max(1,Math.round(height*ratio));
+   const context=work.getContext('2d',{willReadFrequently:true});context.drawImage(bmp,0,0,work.width,work.height);
+   return context.getImageData(0,0,work.width,work.height);
+  }finally{bmp?.close?.();if(url)view.URL.revokeObjectURL(url);}
  }
- ['scene-file','scene-camera'].forEach(id=>pick(id).addEventListener('change',e=>{upload(e.target.files?.[0]);e.target.value='';}));
- pick('scene-threshold').addEventListener('input',e=>{state.threshold=+e.target.value;pick('scene-value').textContent=e.target.value;});
- pick('scene-crisp').addEventListener('change',e=>state.crisp=e.target.checked);
- pick('scene-apply').addEventListener('click',()=>apply(false).catch(()=>message('Cleanup failed.')));
- pick('scene-undo').addEventListener('click',()=>{state.items.pop();state.selected=-1;buttons();redraw();});
- root.querySelectorAll('[data-scene]').forEach(btn=>btn.addEventListener('click',()=>{state.scene=MAKER_SCENES.find(s=>s.id===btn.dataset.scene)?.id||'village';root.querySelectorAll('[data-scene]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));loadScene();}));
- pick('scene-bw').addEventListener('change',e=>{state.bw=e.target.checked;loadScene();});
+ async function upload(file){
+  if(!file||state.busy)return;
+  if(!(/^image\/(png|jpeg|webp)$/i.test(file.type)||(!file.type&&/\.(png|jpe?g|webp)$/i.test(file.name)))||file.size>12*1024*1024){message('Choose PNG, JPG or WebP up to 12 MB. For iPhone HEIC photos, export as JPG first.');return;}
+  if(state.items.length>=MAX_ITEMS){message('You can add up to 16 drawings. Remove one to add more.');return;}
+  state.busy=true;buttons();message('Opening drawing…');
+  try{
+   const source=await decode(file),image=await cleaned(source,235,true);
+   if(!state.active)return;
+   remember();const scale=Math.min(500/source.width,750/source.height,.75),w=source.width*scale,h=source.height*scale;
+   state.items.push({name:'Drawing '+(++state.seq),source,image,x:CW/2,y:CH*.68,w,h,a:0,threshold:235,crisp:true});state.selected=state.items.length-1;redraw();message('Drawing ready! Drag it into place.');
+  }catch{message('Could not open this photo. Try another JPG, PNG or WebP.');}
+  finally{state.busy=false;buttons();}
+ }
+ ['scene-file','scene-camera'].forEach(id=>pick(id).addEventListener('change',e=>{const file=e.target.files?.[0];e.target.value='';upload(file);}));
+ pick('scene-threshold').addEventListener('input',e=>{pick('scene-value').textContent=e.target.value;});
+ pick('scene-apply').addEventListener('click',apply);
+ pick('scene-undo').addEventListener('click',undo);pick('scene-redo').addEventListener('click',redo);
+ pick('scene-selection').addEventListener('change',e=>{state.selected=+e.target.value;buttons();redraw();});
+ root.querySelectorAll('[data-scene]').forEach(btn=>btn.addEventListener('click',()=>{if(state.busy||state.scene===btn.dataset.scene)return;remember();state.scene=btn.dataset.scene;buttons();loadScene();}));
+ pick('scene-bw').addEventListener('change',e=>{if(state.busy)return;remember();state.bw=e.target.checked;buttons();loadScene();});
+ function move(a,x,y){a.x=Math.max(0,Math.min(CW,x));a.y=Math.max(0,Math.min(CH,y));}
  const actions={
-  'scene-less':()=>{const a=current();if(a){a.w*=.85;a.h*=.85;}},
-  'scene-more':()=>{const a=current();if(a){a.w*=1.15;a.h*=1.15;}},
+  'scene-less':()=>{const a=current();if(a&&Math.max(a.w,a.h)>65){a.w*=.85;a.h*=.85;}},
+  'scene-more':()=>{const a=current();if(a&&Math.max(a.w,a.h)<CH){a.w*=1.15;a.h*=1.15;}},
   'scene-turn':()=>{const a=current();if(a)a.a+=Math.PI/12;},
-  'scene-copy':()=>{const a=current();if(a){state.items.push({...a,x:a.x+65,y:a.y+65});state.selected=state.items.length-1;}},
+  'scene-copy':()=>{const a=current();if(a&&state.items.length<MAX_ITEMS){const copy={...a,name:'Drawing '+(++state.seq)};move(copy,a.x+65,a.y+65);state.items.push(copy);state.selected=state.items.length-1;}},
   'scene-remove':()=>{if(state.selected>=0)state.items.splice(state.selected,1);state.selected=-1;},
-  'scene-reset':()=>{state.items=[];state.selected=-1;state.source=null;message('Page reset.');}
+  'scene-reset':()=>{state.items=[];state.selected=-1;message('Drawings cleared. Undo to restore them.');}
  };
- Object.entries(actions).forEach(([id,fn])=>pick(id).addEventListener('click',()=>{fn();buttons();redraw();}));
+ Object.entries(actions).forEach(([id,fn])=>pick(id).addEventListener('click',()=>edit(fn)));
  function position(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*CW/r.width,y:(e.clientY-r.top)*CH/r.height};}
  canvas.addEventListener('pointerdown',e=>{
+  if(state.busy||state.drag||e.button>0)return;
   const p=position(e);state.selected=-1;
-  for(let i=state.items.length-1;i>=0;i--){
-   const a=state.items[i],dx=p.x-a.x,dy=p.y-a.y,cs=Math.cos(-a.a),sn=Math.sin(-a.a);
-   if(Math.abs(dx*cs-dy*sn)<=a.w/2&&Math.abs(dx*sn+dy*cs)<=a.h/2){state.selected=i;break;}
-  }
-  if(current()){state.drag={id:e.pointerId,dx:current().x-p.x,dy:current().y-p.y};canvas.setPointerCapture?.(e.pointerId);}
+  for(let i=state.items.length-1;i>=0;i--){const a=state.items[i],dx=p.x-a.x,dy=p.y-a.y,cs=Math.cos(-a.a),sn=Math.sin(-a.a);if(Math.abs(dx*cs-dy*sn)<=a.w/2&&Math.abs(dx*sn+dy*cs)<=a.h/2){state.selected=i;break;}}
+  if(current()){state.drag={id:e.pointerId,dx:current().x-p.x,dy:current().y-p.y,before:snapshot(),moved:false};canvas.setPointerCapture?.(e.pointerId);}
   buttons();redraw();
  });
- canvas.addEventListener('pointermove',e=>{if(!state.drag||state.drag.id!==e.pointerId||!current())return;const p=position(e),a=current();a.x=p.x+state.drag.dx;a.y=p.y+state.drag.dy;redraw();});
- ['pointerup','pointercancel','lostpointercapture'].forEach(e=>canvas.addEventListener(e,()=>state.drag=null));
- function exportCanvas(){
-  redraw(false);const output=root.ownerDocument.createElement('canvas');output.width=CW;output.height=CH;output.getContext('2d').drawImage(canvas,0,0);redraw();return output;
- }
- pick('scene-save').addEventListener('click',()=>{
-  try{const a=root.ownerDocument.createElement('a');a.download='homepilato-winter-scene.png';a.href=exportCanvas().toDataURL('image/png');root.ownerDocument.body.appendChild(a);a.click();a.remove();message('PNG downloaded.');}catch{message('Could not export PNG.');}
+ canvas.addEventListener('pointermove',e=>{const d=state.drag,a=current();if(!d||d.id!==e.pointerId||!a)return;const p=position(e),x=p.x+d.dx,y=p.y+d.dy;if(Math.abs(x-a.x)+Math.abs(y-a.y)<1)return;move(a,x,y);d.moved=true;redraw();});
+ function endDrag(e){const d=state.drag;if(!d||d.id!==e.pointerId)return;state.drag=null;if(d.moved)remember(d.before);buttons();redraw();}
+ ['pointerup','pointercancel','lostpointercapture'].forEach(e=>canvas.addEventListener(e,endDrag));
+ canvas.addEventListener('keydown',e=>{
+  if(state.busy)return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return;}
+  const a=current(),delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!a||!delta)return;
+  e.preventDefault();const step=e.shiftKey?45:12;edit(()=>move(a,a.x+delta[0]*step,a.y+delta[1]*step));
  });
- pick('scene-print').addEventListener('click',()=>{
-  try{const url=exportCanvas().toDataURL('image/png');const w=view.open('','_blank');if(!w){message('Enable pop-ups to print.');return;}w.document.write('<!doctype html><html><head><title>Winter Scene</title><style>@page{size:A4;margin:0}body{margin:0}img{width:210mm;height:297mm;display:block}</style></head><body><img src="'+url+'" onload="window.print()"></body></html>');w.document.close();}catch{message('Printing failed. Download PNG instead.');}
- });
+ function exportCanvas(){redraw(false);const output=doc.createElement('canvas');output.width=CW;output.height=CH;output.getContext('2d').drawImage(canvas,0,0);redraw();return output;}
+ pick('scene-save').addEventListener('click',()=>{try{downloadPNG(exportCanvas(),'homepilato-winter-scene');message('PNG ready to download.');}catch{message('Could not export PNG.');}});
+ pick('scene-print').addEventListener('click',()=>{try{printImage(exportCanvas().toDataURL('image/png'),pick('scene-paper').value,'Winter Scene',view);message('Use the print dialog to print or save PDF.');}catch{message('Printing failed. Allow pop-ups or download PNG instead.');}});
  loadScene();buttons();message('Choose a scene and scan your drawing.');
- return ()=>{state.active=false;state.items=[];state.source=null;};
+ return ()=>{state.active=false;state.items=[];past.length=future.length=0;state.pending=null;};
 }

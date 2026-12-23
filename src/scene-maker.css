@@ -37,3 +37,24 @@
 @media(max-width:850px){.scene-layout{grid-template-columns:1fr}.scene-preview{position:static;order:-1}.scene-feature-steps{grid-template-columns:1fr 1fr}.scene-maker{padding-top:110px}}
 @media(max-width:500px){.scene-feature{margin:6px;padding:35px 19px;border-radius:25px}.scene-feature-steps{gap:7px}.scene-feature-steps span{padding:11px;font-size:.76rem}.scene-panel{padding:17px}.scene-maker{padding-left:14px;padding-right:14px}}
 @media print{body>*:not(#scene-print-root){display:none!important}#scene-print-root{display:block!important}}
+
+/* Phase 3: keep canvas display coordinates identical to the bitmap. */
+.scene-preview{top:18px}
+#scene-canvas{width:min(100%, 52vh);height:auto;max-height:none;aspect-ratio:1240/1754;object-fit:fill;align-self:center;border:0;outline:1px solid #aec6d3}
+#scene-canvas:focus-visible{outline:3px solid #7943b1;outline-offset:4px}
+.scene-preview select,.scene-panel select,.color-paper-label select{font:inherit;background:white;color:var(--ink);border:1px solid #a69ac5;border-radius:8px;padding:10px;min-height:44px;max-width:100%}
+.scene-preview #scene-status{min-height:1.4em;margin:0;font-size:.88rem;color:#315f55;line-height:1.4}
+.scene-history{margin:0}
+.scene-upload:has(input:disabled){opacity:.55;cursor:not-allowed}
+.scene-preview>label{font-weight:700;font-size:.86rem}
+.scene-actions button,.scene-choices button{min-height:44px}
+#preview .studio-tools button{min-height:44px}
+#preview .studio-tools button:disabled{opacity:.42;cursor:not-allowed}
+.color-paper-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82rem;margin-top:12px}
+#preview #palette button{min-width:44px;min-height:44px}
+#preview #coloring-canvas svg{touch-action:manipulation}
+@media(max-width:850px){#scene-canvas{width:min(100%, 420px)}.scene-layout{gap:20px}.scene-preview{position:static}.scene-panel{scroll-margin-top:16px}}
+@media(max-width:800px){#preview .studio-body{display:flex;flex-direction:column;gap:8px;padding:12px}#preview .studio-info{display:contents}#preview .mode-switch{order:0}#preview #palette{order:1;display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}#preview #palette[hidden]{display:none}#preview .book-workspace{order:2;padding:0}#preview .studio-tools{order:3;grid-template-columns:repeat(3,1fr)}#preview .color-paper-label{order:4;margin-top:0}#preview #comparison-control{order:1}#preview .small-note{order:5;padding:4px}#preview #preview-detail{order:6}#preview .page-navigation button{width:44px;height:44px}#preview .spread{grid-template-columns:1fr}#preview .left-page{display:none}#preview .right-page{min-height:0;padding:12px 16px 30px;background:#fffdf7}#preview .right-page svg{max-height:47svh}#preview .studio-top{position:sticky;top:0;z-index:2;background:#f5f1ed}}
+@media(prefers-reduced-motion:reduce){#preview .paint-pop{animation:none}#preview #coloring-canvas [data-region]{transition:none}}
+
+#preview .studio-tools button:focus-visible,.scene-actions button:focus-visible,.scene-choices button:focus-visible{outline:3px solid #7943b1;outline-offset:2px}
