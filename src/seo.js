@@ -1,3 +1,4 @@
+import {extraRoutes,resourceMetadata} from './phase5-content.js';
 import {visibleBooks} from './data.js';
 export const SITE_ORIGIN='https://www.homepilato.store';
 export const MAKER_ROUTE='scene-maker/how-to-draw-winter-things';
@@ -16,7 +17,7 @@ const sectionMeta={
  wishlist:['Your Wishlist','Your saved Homepilato Studio books, stored locally on your device.'],
  [MAKER_ROUTE]:['Winter Wonderland Maker','Scan a drawing, remove the paper background, arrange artwork in a winter scene, and download or print it. Your images stay on your device.']
 };
-export const routes=['','books','how-to-draw','activities','about','privacy','wishlist',MAKER_ROUTE,...visibleBooks.map(b=>'books/'+b.id)];
+export const routes=['','books','how-to-draw','activities','about','privacy','wishlist',MAKER_ROUTE,...visibleBooks.map(b=>'books/'+b.id),...extraRoutes];
 export const sitemapRoutes=routes.filter(r=>r!=='wishlist');
 export function readRoute(loc){
  const h=loc.hash||'';
@@ -29,10 +30,11 @@ export function readRoute(loc){
 }
 export function metaFor(route){
  const b=route.startsWith('books/')?visibleBooks.find(x=>route==='books/'+x.id):null;
- const known=Object.hasOwn(sectionMeta,route)||!!b;
- const [title,description]=b?[b.fullTitle||b.title,b.description]:sectionMeta[route]||['Page Not Found','This page is not available. Browse the Homepilato Studio collection.'];
+ const extra=resourceMetadata(route);
+ const known=Object.hasOwn(sectionMeta,route)||!!b||!!extra;
+ const [title,description]=b?[b.fullTitle||b.title,b.description]:extra||sectionMeta[route]||['Page Not Found','This page is not available. Browse the Homepilato Studio collection.'];
  const path=routePath(known?route:'404'),canonical=SITE_ORIGIN+path;
- const image=SITE_ORIGIN+(b?assetUrl(b.coverImage):assetUrl(visibleBooks[0].coverImage));
+ const image=SITE_ORIGIN+(b?assetUrl(b.coverImage):extra?extra[2]:route==='activities'?'/assets/social/ocean-reef.png':assetUrl(visibleBooks[0].coverImage));
  const noindex=!known||route==='wishlist';
  const data=[];
  if(route==='')data.push({'@context':'https://schema.org','@type':'WebSite',name:siteName,url:SITE_ORIGIN+'/'},{'@context':'https://schema.org','@type':'Organization',name:siteName,url:SITE_ORIGIN+'/'});

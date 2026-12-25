@@ -39,3 +39,5 @@ for(const id of Object.keys({...DETAILED_PAGES,...ADVANCED_PAGES})){
 await writeFile('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`);
 await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapRoutes.map(route=>'  <url><loc>'+SITE_ORIGIN+routePath(route)+'</loc></url>').join('\n')}\n</urlset>\n`);
 console.log(`Built ${routes.length} static routes + 404, ${Object.keys({...DETAILED_PAGES,...ADVANCED_PAGES}).length*2} lazy-loadable artwork previews, sitemap and robots.txt.`);
+
+await import('./phase5-printables.mjs');

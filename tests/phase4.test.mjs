@@ -45,3 +45,30 @@ test('advanced artwork labels match current display names and keyboard requires 
  assert.match(svg,/tabindex="-1"/);
  assert.ok(!Object.hasOwn(ADVANCED_PAGES,'dream-balloon'));
 });
+
+test('phase 5 assets: resources, lessons, packs and social previews are complete and searchable',async()=>{
+ const {resources,lessons,articles,packs,collections,resourceRoute}=await import('../src/phase5-content.js');
+ const {searchResources}=await import('../src/phase5-pages.js');
+ assert.equal(resources.length,24);assert.equal(lessons.length,8);assert.equal(articles.length,8);assert.equal(collections.length,7);
+ assert.equal(new Set(resources.map(x=>x.id)).size,resources.length);
+ for(const r of resources){
+  const html=readFileSync('dist/'+resourceRoute(r)+'/index.html','utf8');
+  assert.match(html,/Original HomePilato studio activity/);
+  assert.ok(existsSync('dist/assets/social/'+r.id+'.png'));
+  assert.ok(html.includes('/assets/social/'+r.id+'.png'));
+  for(const size of ['a4','letter']){
+   const pdf=readFileSync('dist/assets/printables/'+r.id+'-'+size+'.pdf').toString('latin1');
+   assert.ok(pdf.startsWith('%PDF'));assert.equal([...pdf.matchAll(/\/Type \/Page\b/g)].length,1);
+   assert.match(pdf,size==='a4'?/\/MediaBox \[0 0 595\.28 841\.89\]/:/\/MediaBox \[0 0 612 792\]/);
+   assert.ok(html.includes(r.id+'-'+size+'.pdf'));
+  }
+ }
+ for(const p of packs)for(const size of ['a4','letter']){
+  const pdf=readFileSync('dist/assets/printables/pack-'+p.id+'-'+size+'.pdf').toString('latin1');
+  assert.equal([...pdf.matchAll(/\/Type \/Page\b/g)].length,p.items.length);
+ }
+ for(const l of lessons)for(let step=1;step<=4;step++)assert.ok(existsSync('dist/assets/lessons/'+l.id+'-'+step+'.svg'));
+ assert.ok(searchResources('sea turtle').some(x=>x.url==='/learn/sea-turtle/'));
+ assert.ok(searchResources('three-color').some(x=>x.url.startsWith('/journal/')));
+ assert.equal(searchResources('zzzzzz').length,0);
+});
