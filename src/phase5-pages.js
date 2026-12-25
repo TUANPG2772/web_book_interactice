@@ -8,7 +8,7 @@ const bookHref=id=>path('books/'+id);
 const asset=r=>r.type==='Creative worksheet'?'/assets/worksheets/'+r.id+'.svg':resourceImage(r);
 const thumb=(src,alt='',cls='')=>'<img class="'+cls+'" src="'+esc(src)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async">';
 const btn=(href,label,style='dark')=>'<a class="button '+style+'" href="'+esc(href)+'">'+esc(label)+' <span aria-hidden="true">↗</span></a>';
-const pdf=(id,size,pack=false)=>'<a class="button dark resource-download" href="/assets/printables/'+(pack?'pack-':'')+id+'-'+size.toLowerCase()+'.pdf" download aria-label="Download '+esc(id.replaceAll('-',' '))+' '+size+' PDF">'+(size==='Letter'?'US Letter':'A4')+' PDF <span aria-hidden="true">↓</span></a>';
+const pdf=(id,size,pack=false)=>'<a class="button dark resource-download" href="/assets/printables/'+(pack?'pack-':'')+id+'-'+size.toLowerCase()+'.pdf" download aria-label="Download '+esc(id.replaceAll('-',' '))+' '+(size==='Letter'?'US Letter':'A4')+' PDF">'+(size==='Letter'?'US Letter':'A4')+' PDF <span aria-hidden="true">↓</span></a>';
 const eyebrow=t=>'<span class="eyebrow">'+esc(t)+'</span>';
 const back=(url,label)=>'<a class="text-link phase5-back" href="'+url+'">← '+esc(label)+'</a>';
 function previewAction(r){if(r.type!=='Coloring page')return '';const b=bookBy(r.book),index=b?.previewPages.indexOf(r.art)??-1;return index<0?'':'<button class="button pink" data-preview="'+b.id+'" data-page="'+index+'">Color online <span aria-hidden="true">↗</span></button>';}
