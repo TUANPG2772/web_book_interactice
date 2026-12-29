@@ -10,8 +10,8 @@ const cover=b=>`<div class="book-cover"><img src="${b.coverImage}" alt="${b.titl
 const dom=()=>{const win=new Window({url:'http://localhost:3000/',settings:{disableJavaScriptFileLoading:true,disableCSSFileLoading:true}});for(const key of ['window','document','location','localStorage'])globalThis[key]=win[key];globalThis.matchMedia=()=>({matches:false});return win;};
 
 
-test('homepage hero and unboxing use the original featured covers regardless of catalog order',()=>{
- const expectedHero=['how-to-draw-everything-chibi','how-to-draw-everything-ocean','k-pop-warrior-coloring-book'];
+test('homepage hero and unboxing use the selected featured covers regardless of catalog order',()=>{
+ const expectedHero=['how-to-draw-everything-ocean','how-to-draw-everything-chibi','k-pop-warrior-coloring-book'];
  const expectedBox=['how-to-draw-everything-ocean','k-pop-warrior-coloring-book','how-to-draw-everything-chibi'];
  const shuffled=[...visibleBooks].reverse();
  const hero=motionHero(visibleBooks,cover);
@@ -25,6 +25,10 @@ test('homepage hero and unboxing use the original featured covers regardless of 
  assert.equal(box,unboxing(shuffled,cover),'Unboxing covers should not change when the catalog is reordered');
  const carousel=bookCarousel(visibleBooks,cover);
  assert.match(carousel,/class="shelf-title">How to Draw Winter Things/);
+ const shelfIds=[...carousel.matchAll(/class="shelf-cover" href="\/books\/([^/]+)\/"/g)].map(m=>m[1]);
+ const expectedShelf=visibleBooks.map(b=>b.id==='how-to-draw-everything-ocean'?'how-to-draw-everything-chibi':b.id==='how-to-draw-everything-chibi'?'how-to-draw-everything-ocean':b.id);
+ assert.deepEqual(shelfIds,expectedShelf);
+ assert.equal(visibleBooks[1].id,'how-to-draw-everything-ocean','Catalog order remains unchanged');
 });
 
 test('carousel limits remain valid at the start, end, and when all cards fit',()=>{

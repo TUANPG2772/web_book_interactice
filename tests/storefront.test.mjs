@@ -22,7 +22,8 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(document.querySelectorAll('.shelf-card').length,visibleBooks.length);
  assert.match(document.querySelector('.shelf-card:first-child .shelf-title').textContent,/How to Draw Vehicles/);
  assert.match(document.querySelector('.shelf-card:nth-child(5) .shelf-title').textContent,/How to Draw Winter Things/);
- assert.match(document.querySelector('.shelf-card:nth-child(2) .shelf-title').textContent,/How to Draw Ocean Wonders/);
+ assert.match(document.querySelector('.shelf-card:nth-child(2) .shelf-title').textContent,/How to Draw Everything Chibi/);
+ assert.match(document.querySelector('.shelf-card:nth-child(4) .shelf-title').textContent,/How to Draw Ocean Wonders/);
  assert.equal(document.querySelectorAll('.fan-card').length,4);assert.equal(new Set(books.map(b=>b.id)).size,books.length);assert.ok(!document.querySelector('.book-track').innerHTML.includes('undefined'));
  location.hash='/books';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelectorAll('.book-card').length,visibleBooks.length);
