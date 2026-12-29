@@ -109,6 +109,12 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(document.querySelector('.product-cover img').getAttribute('src'),fashion.coverImage.slice(1));
  assert.match(document.querySelector('.book-description').textContent,/finished color example/);
  assert.ok(document.querySelector('.fashion-spotlight'));
+ assert.ok(document.querySelector('.book-description #book-sample-pages'));
+ assert.equal(document.querySelectorAll('.book-description #book-sample-pages figure').length,4);
+ assert.equal(document.querySelectorAll('.real-inside').length,1);
+ assert.equal(document.querySelector('.product-sample-link').getAttribute('href'),'#book-sample-pages');
+ for(const link of document.querySelectorAll('#book-sample-pages figure>a')){assert.match(link.getAttribute('href'),/^\/assets\/interiors\/fashion-[a-z-]+-preview\.webp$/);assert.equal(link.target,'_blank');assert.equal(link.querySelector('img').getAttribute('width'),'1254');assert.ok(link.querySelector('img').getAttribute('alt'));}
+
  assert.equal(document.querySelectorAll('.inside-gallery button').length,visibleBooks.find(b=>b.id===location.pathname.split('/')[2]).previewPages.length);
  location.hash='/books/k-pop-warrior-coloring-book';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelector('.fashion-spotlight'),null);

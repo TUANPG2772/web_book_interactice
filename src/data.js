@@ -328,6 +328,37 @@ export const books=[
   },
   {
     "id": "how-to-draw-fashion",
+    "interiorPreviewInAbout": true,
+    "interiorPreviews": [
+      {
+        "src": "./assets/interiors/fashion-argyle-vest-preview.webp",
+        "alt": "Argyle sweater vest with diamond pattern, lesson steps 10 through 16 and a finished color example",
+        "caption": "Argyle sweater vest · Steps 10–16",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "./assets/interiors/fashion-trench-coat-preview.webp",
+        "alt": "Double-breasted trench coat with waist belt, lesson steps 10 through 16 and a finished color example",
+        "caption": "Double-breasted trench coat · Steps 10–16",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "./assets/interiors/fashion-baguette-bag-preview.webp",
+        "alt": "Short-strap baguette bag with buckle, lesson steps 10 through 16 and a finished color example",
+        "caption": "Short-strap baguette bag · Steps 10–16",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "./assets/interiors/fashion-denim-pinafore-preview.webp",
+        "alt": "Denim pinafore dress with bib pocket, lesson steps 10 through 16 and a finished color example",
+        "caption": "Denim pinafore dress · Steps 10–16",
+        "width": 1254,
+        "height": 1254
+      }
+    ],
     "title": "How to Draw Fashion",
     "fullTitle": "How to Draw Fashion: 50 Stylish Clothes, Shoes, Bags & Accessories: Step-by-Step Drawing for Kids Ages 8–12 (How To Draw Everything)",
     "subtitle": "50 Stylish Clothes, Shoes, Bags & Accessories",
