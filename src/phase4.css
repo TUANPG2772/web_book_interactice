@@ -42,3 +42,15 @@ body.modal-open .holiday-decor{visibility:hidden}
  .holiday-tree{position:static;width:66px;flex:none}
  .holiday-snow-toggle{position:static;min-height:44px;flex:none}
 }
+
+/* Book-specific printed-page previews within About the Book. */
+.product-actions .product-sample-link{border:1px solid #35245f;color:#35245f;background:#fffaf0}
+.book-description .inside-about{margin:30px 0 38px;padding:clamp(14px,3vw,28px);border-radius:24px;scroll-margin-top:110px}
+.book-description .inside-about h2{margin:8px 0 18px}
+.book-description .inside-about .eyebrow{margin-bottom:8px}
+.inside-about .real-page-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.inside-about .real-page-grid figure{min-width:0;padding:8px;box-shadow:0 2px 0 #35245f12}
+.inside-about .real-page-grid a{display:block;border-radius:8px;overflow:hidden}
+.inside-about .real-page-grid img{width:100%;height:auto;object-fit:contain;border:0}
+.inside-about .real-page-grid figcaption{font-size:.88rem;font-weight:700;padding:6px 4px 4px}
+@media(max-width:600px){.inside-about .real-page-grid{grid-template-columns:1fr}.book-description .inside-about{padding:14px}}

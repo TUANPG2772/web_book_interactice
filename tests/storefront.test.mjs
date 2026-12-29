@@ -140,6 +140,12 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  location.hash='/books/how-to-draw-everything-chibi';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelector('.kawaii-lesson'),null,'Kawaii-only content must not appear for other books');
  assert.equal(books.find(b=>b.id==='how-to-draw-everything-chibi').pageCount,undefined);
+ assert.ok(document.querySelector('.book-description #book-sample-pages'));
+ assert.equal(document.querySelectorAll('.book-description #book-sample-pages figure').length,4);
+ assert.equal(document.querySelectorAll('.real-inside').length,1);
+ assert.equal(document.querySelector('.product-sample-link').getAttribute('href'),'#book-sample-pages');
+ for(const link of document.querySelectorAll('#book-sample-pages figure>a')){assert.match(link.getAttribute('href'),/^\/assets\/interiors\/chibi-[a-z]+-preview\.webp$/);assert.equal(link.target,'_blank');assert.ok(link.querySelector('img').getAttribute('alt'));}
+
  assert.equal(books.find(b=>b.id==='how-to-draw-vehicles').pageCount,undefined);
 
  const winter=books.find(b=>b.id==='how-to-draw-winter-things');
@@ -160,6 +166,7 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  location.hash='/books/how-to-draw-winter-things';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelector('.product-copy h1').textContent,winter.title);
  assert.ok(document.querySelector('.winter-spotlight'),'Winter-only detail section should appear');
+ assert.equal(document.querySelector('.book-description #book-sample-pages'),null);assert.equal(document.querySelectorAll('.real-inside figure').length,4);
  assert.match(document.querySelector('.book-description').textContent,/handmade card/);
  assert.equal(document.querySelector('.product-cover img').getAttribute('width'),'1103');
  assert.equal(document.querySelectorAll('.inside-gallery button').length,visibleBooks.find(b=>b.id===location.pathname.split('/')[2]).previewPages.length);

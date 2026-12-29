@@ -216,6 +216,33 @@ export const books=[
       "mushroom"
     ],
     "id": "how-to-draw-everything-chibi",
+    "interiorPreviewInAbout": true,
+    "interiorPreviews": [
+      {
+        "src": "./assets/interiors/chibi-koala-preview.webp",
+        "alt": "Chibi koala holding eucalyptus, lesson steps 10 through 16 and a finished color example",
+        "caption": "Koala · Steps 10–16",
+        "width": 823, "height": 821
+      },
+      {
+        "src": "./assets/interiors/chibi-bunny-preview.webp",
+        "alt": "Lop-eared chibi bunny with a bow, lesson steps 10 through 16 and a finished color example",
+        "caption": "Lop-eared bunny · Steps 10–16",
+        "width": 828, "height": 840
+      },
+      {
+        "src": "./assets/interiors/chibi-fawn-preview.webp",
+        "alt": "Chibi fawn with a flower crown, lesson steps 10 through 16 and a finished color example",
+        "caption": "Flower-crown fawn · Steps 10–16",
+        "width": 825, "height": 833
+      },
+      {
+        "src": "./assets/interiors/chibi-detective-preview.webp",
+        "alt": "Little detective with a magnifying glass, lesson steps 10 through 16 and a finished color example",
+        "caption": "Little detective · Steps 10–16",
+        "width": 822, "height": 812
+      }
+    ],
     "coverImage": "./assets/covers/how-to-draw-everything-chibi-hd.webp",
     "coverWidth": 1254,
     "coverHeight": 1254,

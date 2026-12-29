@@ -30,6 +30,7 @@ test('prerendered routes ship content, crawlable links, valid metadata and real 
  for(const b of visibleBooks){
   const html=readFileSync('dist/books/'+b.id+'/index.html','utf8');
   assert.ok(html.includes(b.amazonUrl));assert.ok(html.includes(b.countLabel));assert.ok(html.includes('class="product-buy')||html.includes('class="button dark product-buy'));
+  for(const sample of b.interiorPreviews||[])assert.ok(existsSync('dist/'+sample.src.replace(/^\.\//,'')));
   const stem=b.coverImage.split('/').at(-1).replace(/\.webp$/,'');assert.ok(existsSync('dist/assets/covers/responsive/'+stem+'-360.webp'));assert.ok(existsSync('dist/assets/covers/responsive/'+stem+'-720.webp'));
  }
  for(const id of Object.keys({...ADVANCED_PAGES,...DETAILED_PAGES}))for(const mode of ['line','color'])assert.ok(existsSync('dist/assets/art/'+id+'-'+mode+'.svg'));
