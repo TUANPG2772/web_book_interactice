@@ -138,8 +138,8 @@ html:not(.motion-ready) .shelf-cta{opacity:1;transform:translate(-50%,0)}
  .hero-motion p{max-width:100%;margin-bottom:12px}
  .hero-motion .hero-ctas{margin-top:12px;gap:8px}
  .hero-scene{position:relative;inset:auto;height:clamp(190px,42vw,300px);margin:18px 0 0;perspective:1000px}
- .hero-motion .scene-book-1{top:2%;bottom:auto;right:14%;width:clamp(112px,34vw,225px);min-width:0}
- .hero-motion .scene-book-2{top:24%;bottom:auto;left:13%;width:clamp(110px,31vw,205px);min-width:0}
+ .hero-motion .scene-book-1{top:2%;bottom:auto;right:4%;width:min(34vw,225px);min-width:0}
+ .hero-motion .scene-book-2{top:24%;bottom:auto;left:3%;width:min(31vw,205px);min-width:0}
  .hero-motion .hero-hand{display:none}
  .hero-scroll{bottom:14px;left:24px}
  .hero-seal{right:18px;bottom:10px}
@@ -238,3 +238,23 @@ html:not(.motion-ready) .shelf-cta{opacity:1;transform:translate(-50%,0)}
  .inside-facts{grid-template-columns:1fr}
 }
 @media(max-width:420px){.discovery-inputs{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr}.related-grid article{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}.related-grid article>a{aspect-ratio:.8}}
+
+/* Keep a visible gap between the floating books, even on narrow phones.
+   Word wrappers also prevent the unboxing CTA from splitting "adventure". */
+.button-word{display:inline-block;white-space:nowrap}
+@media(max-width:450px){
+ .hero-motion .scene-book-1{width:32vw;right:5%}
+ .hero-motion .scene-book-2{width:29vw;left:5%}
+}
+@media(max-width:360px){
+ .hero-motion .scene-book-1{right:4%}
+ .hero-motion .scene-book-2{left:4%}
+}
+@media(min-width:601px) and (max-width:800px){
+ .hero-motion .scene-book-1{right:10%}
+ .hero-motion .scene-book-2{left:10%}
+}
+@media(max-width:800px){
+ .unbox-finale .button-label{padding-inline:12px}
+ html:not(.motion-ready) .parcel{transform:rotateX(30deg) rotateZ(-8deg) scale(.68)}
+}

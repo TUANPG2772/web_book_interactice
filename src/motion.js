@@ -17,7 +17,7 @@ listen(rail,'pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;tw
 listen(window,'pointermove',e=>{if(!down)return;const delta=e.clientX-down.x;if(Math.abs(delta)>7){moved=true;rail.classList.add('dragging');rail.scrollLeft=down.left-delta;e.preventDefault();}});
 const release=()=>{down=null;rail.classList.remove('dragging');};listen(window,'pointerup',release);listen(window,'pointercancel',release);
 listen(rail,'click',e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;}},true);listen(rail,'dragstart',e=>e.preventDefault());listen(window,'resize',update);cleanup.push(()=>{clearTimeout(settle);tween?.kill();});update();});}
-function buttonLetters(root){root.querySelectorAll('.split-button').forEach(button=>{const label=button.querySelector('.button-label');if(!label)return;const title=label.textContent;button.setAttribute('aria-label',title);label.setAttribute('aria-hidden','true');label.replaceChildren(...Array.from(title,c=>{const span=document.createElement('span');span.className='button-letter';span.textContent=c===' '?'\u00a0':c;return span;}));const animate=()=>{const chars=[...label.children];g.killTweensOf(chars);g.fromTo(chars,{y:0,scaleY:1,rotation:0},{keyframes:[{y:7,scaleY:.45,rotation:14,duration:.13},{y:0,scaleY:1,rotation:0,duration:.55,ease:'elastic.out(1,0.4)'}],stagger:.014,overwrite:true});};listen(button,'pointerenter',animate);listen(button,'focus',animate);cleanup.push(()=>label.textContent=title);});}
+function buttonLetters(root){root.querySelectorAll('.split-button').forEach(button=>{const label=button.querySelector('.button-label');if(!label)return;const title=label.textContent;button.setAttribute('aria-label',title);label.setAttribute('aria-hidden','true');label.replaceChildren(...title.split(/(\s+)/).filter(Boolean).map(word=>{if(!word.trim())return document.createTextNode(word);const group=document.createElement('span');group.className='button-word';for(const c of word){const span=document.createElement('span');span.className='button-letter';span.textContent=c;group.append(span);}return group;}));const animate=()=>{const chars=[...label.querySelectorAll('.button-letter')];g.killTweensOf(chars);g.fromTo(chars,{y:0,scaleY:1,rotation:0},{keyframes:[{y:7,scaleY:.45,rotation:14,duration:.13},{y:0,scaleY:1,rotation:0,duration:.55,ease:'elastic.out(1,0.4)'}],stagger:.014,overwrite:true});};listen(button,'pointerenter',animate);listen(button,'focus',animate);cleanup.push(()=>label.textContent=title);});}
 export function mountMotion(){const root=document.querySelector('#main');if(!root)return;g=window.gsap;st=window.ScrollTrigger;const preference=matchMedia('(prefers-reduced-motion: reduce)');const reduced=preference.matches;const change=()=>{unmountMotion();mountMotion();};preference.addEventListener?.('change',change);cleanup.push(()=>preference.removeEventListener?.('change',change));initCarousel(root,reduced);
 const header=document.querySelector('.header');if(header){const updateHeader=()=>header.classList.toggle('scrolled',window.scrollY>100);listen(window,'scroll',updateHeader,{passive:true});updateHeader();cleanup.push(()=>header.classList.remove('scrolled'));}
  // Static layout remains complete if a library is unavailable.
@@ -36,14 +36,14 @@ const fan=root.querySelector('.fan-section');if(fan){const cards=[...fan.querySe
 // Keep the books inside until the lid has fully cleared the opening.
 const box=root.querySelector('.unbox-scroll');if(box){
  const tl=g.timeline({scrollTrigger:{trigger:box,start:'top top',end:'bottom bottom',scrub:motionSettings.scrub,invalidateOnRefresh:true}});
- tl.fromTo('.parcel',{rotationX:50,rotationZ:-20,scale:.85,y:80},{rotationX:27,rotationZ:0,scale:1,y:10,duration:.3,ease:'none'},0)
+ tl.fromTo('.parcel',{rotationX:50,rotationZ:-20,scale:.85,y:80},{rotationX:27,rotationZ:0,scale:()=>window.innerWidth<=800?.88:1,y:10,duration:.3,ease:'none'},0)
  .fromTo('.parcel-lid',{rotationX:0},{rotationX:115,duration:.28,ease:'none'},.08)
  // Finish opening, fade the stationary box away, then animate the books.
  .fromTo('.parcel-shell',{autoAlpha:1},{autoAlpha:0,duration:.08,ease:'power1.inOut'},.37)
- .to('.parcel-book-0',{xPercent:-72,yPercent:-10,z:120,rotationZ:-14,duration:.26},.47)
+ .to('.parcel-book-0',{xPercent:()=>window.innerWidth<=800?-64:-72,yPercent:-10,z:120,rotationZ:-14,duration:.26},.47)
  .to('.parcel-book-1',{xPercent:0,yPercent:-22,z:180,rotationZ:0,duration:.26},.49)
- .to('.parcel-book-2',{xPercent:72,yPercent:8,z:140,rotationZ:14,duration:.26},.51)
- .to('.parcel',{rotationX:0,scale:()=>window.innerWidth>800&&window.innerWidth<=1150?.66:.95,xPercent:()=>window.innerWidth>1150?-65:window.innerWidth>800?-54:0,y:0,duration:.18},.72)
+ .to('.parcel-book-2',{xPercent:()=>window.innerWidth<=800?64:72,yPercent:8,z:140,rotationZ:14,duration:.26},.51)
+ .to('.parcel',{rotationX:0,scale:()=>window.innerWidth<=800?.82:window.innerWidth<=1150?.66:.95,xPercent:()=>window.innerWidth>1150?-65:window.innerWidth>800?-54:-8,y:0,duration:.18},.72)
  .fromTo('.unbox-note',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.1},.3)
  .to('.unbox-note',{autoAlpha:0,y:-35,duration:.08},.37)
  .fromTo('.unbox-finale',{autoAlpha:0,y:60,scale:.92},{autoAlpha:1,y:0,scale:1,duration:.12},.88)

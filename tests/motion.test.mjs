@@ -77,6 +77,9 @@ test('real GSAP/ScrollTrigger runtime mounts and tears down all motion sections'
  unbox.time(0);assert.equal(angle(),0);
  document.querySelector('[data-genre]').dispatchEvent(new win.PointerEvent('pointerenter'));
  assert.equal(document.querySelectorAll('.genre-floater-cover.active').length,4);
+ const finaleLabel=document.querySelector('.unbox-finale .button-label');
+ assert.deepEqual([...finaleLabel.querySelectorAll('.button-word')].map(word=>word.textContent),['Open','your','next','adventure']);
+ assert.equal(finaleLabel.textContent,'Open your next adventure');
  document.querySelector('.split-button').dispatchEvent(new win.PointerEvent('pointerenter'));
  unmountMotion();assert.equal(win.ScrollTrigger.getAll().length,0);assert.equal(document.querySelectorAll('.button-letter').length,0);assert.equal(document.documentElement.classList.contains('motion-ready'),false);
  }finally{unmountMotion();win.gsap.ticker.sleep();win.ScrollTrigger.disable();await win.happyDOM.abort();}
