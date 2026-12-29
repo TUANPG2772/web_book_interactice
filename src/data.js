@@ -484,6 +484,37 @@ export const books=[
   },
   {
     "id": "how-to-draw-kawaii",
+    "interiorPreviewInAbout": true,
+    "interiorPreviews": [
+      {
+        "src": "./assets/interiors/kawaii-bear-preview.webp",
+        "alt": "Kawaii brown bear holding a honey jar, lesson steps 10 through 16 and a finished color example",
+        "caption": "Brown bear & honey jar · Steps 10–16",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "./assets/interiors/kawaii-gardener-preview.webp",
+        "alt": "Braided little gardener kneeling with a flowerpot, lesson steps 10 through 16 and a finished color example",
+        "caption": "Little gardener · Steps 10–16",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "./assets/interiors/kawaii-moon-rabbit-preview.webp",
+        "alt": "Lop-eared rabbit sitting on a crescent moon, lesson steps 10 through 16 and a finished color example",
+        "caption": "Moon rabbit · Steps 10–16",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "./assets/interiors/kawaii-cupcake-preview.webp",
+        "alt": "Smiling petal-frosting cupcake with a tiny spoon, lesson steps 10 through 16 and a finished color example",
+        "caption": "Petal-frosting cupcake · Steps 10–16",
+        "width": 1254,
+        "height": 1254
+      }
+    ],
     "title": "How to Draw Kawaii",
     "fullTitle": "How to Draw Kawaii: 50 Cute Animals, Food & Fantasy Characters to Draw in 16 Steps for Kids Ages 8–12",
     "subtitle": "50 Cute Animals, Food & Fantasy Characters · 16 Steps Each",

@@ -138,6 +138,12 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  assert.equal(document.querySelectorAll('.kawaii-step-list span').length,16);
  assert.match(document.querySelector('.kawaii-lesson').textContent,/Written instructions/);
  assert.match(document.querySelector('.kawaii-lesson').textContent,/Bonus coloring pages/);
+ assert.ok(document.querySelector('.book-description #book-sample-pages'));
+ assert.equal(document.querySelectorAll('.book-description #book-sample-pages figure').length,4);
+ assert.equal(document.querySelectorAll('.real-inside').length,1);
+ assert.equal(document.querySelector('.product-sample-link').getAttribute('href'),'#book-sample-pages');
+ for(const link of document.querySelectorAll('#book-sample-pages figure>a')){assert.match(link.getAttribute('href'),/^\/assets\/interiors\/kawaii-[a-z-]+-preview\.webp$/);assert.equal(link.target,'_blank');assert.equal(link.querySelector('img').getAttribute('width'),'1254');assert.ok(link.querySelector('img').getAttribute('alt'));}
+
  location.hash='/books/how-to-draw-everything-chibi';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelector('.kawaii-lesson'),null,'Kawaii-only content must not appear for other books');
  assert.equal(books.find(b=>b.id==='how-to-draw-everything-chibi').pageCount,undefined);
