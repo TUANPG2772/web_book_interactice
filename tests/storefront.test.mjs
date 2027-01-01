@@ -155,7 +155,7 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
  const chibiSamples=books.find(b=>b.id==='how-to-draw-everything-chibi').interiorPreviews;
  assert.deepEqual(chibiSamples.map(p=>p.caption),['Koala · Steps 10–16','Lop-eared bunny · Steps 10–16','Flower-crown fawn · Steps 10–16','Capybara · Steps 10–16']);
  assert.equal(chibiSamples[3].src,'./assets/interiors/chibi-capybara-preview.webp');
- assert.equal(chibiSamples[3].width,956);assert.equal(chibiSamples[3].height,959);
+ assert.equal(chibiSamples[3].width,1076);assert.equal(chibiSamples[3].height,1079);
  assert.match(document.querySelector('#book-sample-pages').textContent,/Capybara/);
  assert.doesNotMatch(document.querySelector('#book-sample-pages').textContent,/Little detective/i);
 
