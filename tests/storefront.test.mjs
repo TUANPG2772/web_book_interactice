@@ -152,6 +152,13 @@ test('storefront: browse, paint, undo, compare, persist, search and save favorit
 
  location.hash='/books/how-to-draw-everything-chibi';window.dispatchEvent(new window.Event('hashchange'));
  assert.equal(document.querySelector('.kawaii-lesson'),null,'Kawaii-only content must not appear for other books');
+ const chibiSamples=books.find(b=>b.id==='how-to-draw-everything-chibi').interiorPreviews;
+ assert.deepEqual(chibiSamples.map(p=>p.caption),['Koala · Steps 10–16','Lop-eared bunny · Steps 10–16','Flower-crown fawn · Steps 10–16','Capybara · Steps 10–16']);
+ assert.equal(chibiSamples[3].src,'./assets/interiors/chibi-capybara-preview.webp');
+ assert.equal(chibiSamples[3].width,956);assert.equal(chibiSamples[3].height,959);
+ assert.match(document.querySelector('#book-sample-pages').textContent,/Capybara/);
+ assert.doesNotMatch(document.querySelector('#book-sample-pages').textContent,/Little detective/i);
+
  assert.equal(books.find(b=>b.id==='how-to-draw-everything-chibi').pageCount,undefined);
  assert.ok(document.querySelector('.book-description #book-sample-pages'));
  assert.equal(document.querySelectorAll('.book-description #book-sample-pages figure').length,4);

@@ -237,10 +237,10 @@ export const books=[
         "width": 825, "height": 833
       },
       {
-        "src": "./assets/interiors/chibi-detective-preview.webp",
-        "alt": "Little detective with a magnifying glass, lesson steps 10 through 16 and a finished color example",
-        "caption": "Little detective · Steps 10–16",
-        "width": 822, "height": 812
+        "src": "./assets/interiors/chibi-capybara-preview.webp",
+        "alt": "Chibi capybara holding an orange with a leaf on its head, lesson steps 10 through 16 and a finished color example",
+        "caption": "Capybara · Steps 10–16",
+        "width": 956, "height": 959
       }
     ],
     "coverImage": "./assets/covers/how-to-draw-everything-chibi-hd.webp",
